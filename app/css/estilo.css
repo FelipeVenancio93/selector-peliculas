@@ -134,6 +134,33 @@ button {
 }
 .servicio[aria-pressed="true"]::after { content: " ✓"; color: var(--acento); }
 
+/* ──────────────────────────────────────────── modo de las preguntas ──── */
+
+.modo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .35rem;
+  padding: .35rem;
+  background: var(--fondo-alto);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+}
+
+.modo-op {
+  padding: .7rem .5rem;
+  border-radius: 999px;
+  font-size: .92rem;
+  color: var(--texto-tenue);
+  transition: background .18s ease, color .18s ease;
+}
+.modo-op[aria-pressed="true"] {
+  background: var(--fondo-alto-2);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.centrado { text-align: center; }
+
 /* ────────────────────────────────────────────────────────── preguntas ─── */
 
 .pregunta-layout { justify-content: space-between; padding: 2rem 0; }

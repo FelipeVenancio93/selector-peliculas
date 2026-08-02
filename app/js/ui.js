@@ -17,6 +17,14 @@ let PREGUNTAS = [];
 let servicios = [];
 let sesion = null;
 let preguntaActual = null;
+let modo = 'cripticas'; // 'cripticas' | 'directas'
+
+/**
+ * Devuelve el texto según el modo, con fallback al críptico.
+ * Los perfiles no cambian: el modo es puramente de redacción.
+ */
+const textoPregunta = (q) => (modo === 'directas' && q.texto_literal ? q.texto_literal : q.texto);
+const textoOpcion = (o) => (modo === 'directas' && o.label_literal ? o.label_literal : o.label);
 
 // ────────────────────────────────────────────────────────────── pantallas ──
 
@@ -41,6 +49,9 @@ async function iniciar() {
   armarServicios();
   armarGeneros();
   conectarEventos();
+
+  modo = almacen.leerModo();
+  pintarModo();
 
   servicios = almacen.leerServicios();
   $('#cargando').classList.add('listo');
@@ -107,6 +118,16 @@ function disponibles(filtros = {}) {
   return aplicarFiltros(filtrarPorServicios(DATOS.peliculas, servicios), filtros).length;
 }
 
+const NOTA_MODO = {
+  cripticas: 'Preguntas oblicuas, para dejarse llevar.',
+  directas: 'Las mismas preguntas, dichas sin vueltas.',
+};
+
+function pintarModo() {
+  $$('.modo-op').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
+  $('#modo-nota').textContent = NOTA_MODO[modo];
+}
+
 function actualizarResumen() {
   const n = disponibles();
   const nombres = servicios.map((s) => DATOS.servicios[s]).join(', ');
@@ -144,14 +165,14 @@ function siguientePregunta() {
 
   $('#ronda-num').textContent = `Pregunta ${sesion.ronda + 1} de 3`;
   $('#quedan').textContent = `${sesion.pool.length} candidatas`;
-  $('#texto-pregunta').textContent = preguntaActual.texto;
+  $('#texto-pregunta').textContent = textoPregunta(preguntaActual);
 
   const cont = $('#opciones');
   cont.innerHTML = '';
   preguntaActual.opciones.forEach((o, i) => {
     const b = document.createElement('button');
     b.className = 'opcion';
-    b.textContent = o.label;
+    b.textContent = textoOpcion(o);
     b.onclick = () => responder(i);
     cont.append(b);
   });
@@ -288,6 +309,14 @@ function conectarEventos() {
   };
 
   $('#btn-empezar').onclick = empezar;
+
+  $$('.modo-op').forEach((b) => {
+    b.onclick = () => {
+      modo = b.dataset.modo;
+      almacen.guardarModo(modo);
+      pintarModo();
+    };
+  });
 
   $('#btn-toggle-filtros').onclick = () => {
     const f = $('#filtros');

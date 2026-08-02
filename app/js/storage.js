@@ -11,6 +11,7 @@
 
 const CLAVE_SERVICIOS = 'selector:servicios';
 const CLAVE_HISTORIAL = 'selector:historial';
+const CLAVE_MODO = 'selector:modo-preguntas';
 const MAX_MOSTRADAS = 250; // más que eso y el muestreo se queda sin de dónde elegir
 
 function leer(clave, porDefecto) {
@@ -38,6 +39,23 @@ export function leerServicios() {
 
 export function guardarServicios(servicios) {
   escribir(CLAVE_SERVICIOS, servicios);
+}
+
+// ───────────────────────────────────────────────── modo de las preguntas ───
+
+/**
+ * 'cripticas' (default) | 'directas'
+ *
+ * Solo cambia qué texto se renderiza. Los perfiles son los mismos, así que el
+ * motor, la entropía y los resultados son idénticos en los dos modos.
+ */
+export function leerModo() {
+  const m = leer(CLAVE_MODO, 'cripticas');
+  return m === 'directas' ? 'directas' : 'cripticas';
+}
+
+export function guardarModo(modo) {
+  escribir(CLAVE_MODO, modo === 'directas' ? 'directas' : 'cripticas');
 }
 
 // ──────────────────────────────────────────────────────────── historial ───

@@ -31,6 +31,10 @@ for (const [i, p] of preguntas.entries()) {
   else ids.add(p.id);
 
   if (!p.texto) errores.push(`${donde}: falta texto`);
+  if (!p.texto_literal) errores.push(`${donde}: falta texto_literal (modo directo)`);
+  if (p.texto && p.texto === p.texto_literal) {
+    avisos.push(`${donde}: texto y texto_literal son idénticos — ¿se olvidó reescribirla?`);
+  }
   if (!p.familia) errores.push(`${donde}: falta familia`);
   else porFamilia[p.familia] = (porFamilia[p.familia] ?? 0) + 1;
 
@@ -47,6 +51,7 @@ for (const [i, p] of preguntas.entries()) {
   for (const [j, o] of opciones.entries()) {
     const dondeOp = `${donde} opción[${j}] "${o.label ?? '?'}"`;
     if (!o.label) errores.push(`${dondeOp}: falta label`);
+    if (!o.label_literal) errores.push(`${dondeOp}: falta label_literal (modo directo)`);
 
     const ejes = o.ejes ?? {};
     const cats = o.cats ?? {};
