@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="¿Qué veo?">
+  <rect width="512" height="512" rx="112" fill="#0d0d10"/>
+  <!-- Tres tarjetas apiladas: el mazo del que sale la elección -->
+  <g transform="translate(256 268)">
+    <rect x="-150" y="-118" width="150" height="212" rx="16" fill="#2a2a35" transform="rotate(-13)"/>
+    <rect x="0" y="-118" width="150" height="212" rx="16" fill="#3a3a48" transform="rotate(13)"/>
+    <rect x="-75" y="-124" width="150" height="222" rx="16" fill="#e8b04b"/>
+    <!-- Signo de pregunta sobre la carta elegida -->
+    <text x="0" y="35" font-family="Georgia, serif" font-size="132" font-weight="400"
+          fill="#17130a" text-anchor="middle">?</text>
+  </g>
+</svg>

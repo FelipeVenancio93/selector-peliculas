@@ -1,0 +1,10 @@
+{
+  "_comentario": [
+    "Curaduría manual de Felipe. Se aplica DESPUÉS del ranking automático.",
+    "excluir: tmdb_ids que nunca deben aparecer, aunque el algoritmo las rankee alto.",
+    "incluir: tmdb_ids que entran sí o sí, salteando el corte de los 800.",
+    "Para encontrar un tmdb_id: themoviedb.org/movie/550-fight-club -> el id es 550."
+  ],
+  "excluir": [],
+  "incluir": []
+}

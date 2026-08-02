@@ -1,0 +1,27 @@
+{
+  "name": "selector-peliculas",
+  "version": "0.1.0",
+  "description": "Asistente para elegir qué película ver, sobre el catálogo real de tus servicios de streaming",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "schema": "node scripts/lib/schema.js",
+    "check": "node scripts/0_check_setup.js",
+    "fetch": "node scripts/1_fetch_tmdb.js",
+    "curate": "node scripts/2_curate.js",
+    "enrich": "node scripts/3_enrich_ai.js",
+    "build": "node scripts/4_build_dataset.js",
+    "refresh": "npm run fetch && npm run curate && npm run enrich && npm run build",
+    "validate:questions": "node scripts/validate_questions.js",
+    "test:engine": "node scripts/test_engine.js",
+    "serve": "node --run-http-server 2>/dev/null || npx --yes serve app -l 5173"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.70.1",
+    "dotenv": "^17.4.2",
+    "p-limit": "^7.3.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

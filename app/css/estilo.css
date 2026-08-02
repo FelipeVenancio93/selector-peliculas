@@ -1,0 +1,292 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Selector de Películas — hecho para un celular en un sillón, a oscuras.
+   Tipografía grande, botones gordos, todo alcanzable con el pulgar.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --fondo: #0d0d10;
+  --fondo-alto: #16161c;
+  --fondo-alto-2: #1e1e26;
+  --borde: #2a2a35;
+  --texto: #f2f0ea;
+  --texto-tenue: #9a97a4;
+  --acento: #e8b04b;
+  --acento-oscuro: #c1873a;
+  --peligro: #d9736a;
+  --radio: 16px;
+  --serif: ui-serif, Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+body {
+  padding:
+    max(1.25rem, env(safe-area-inset-top))
+    max(1.25rem, env(safe-area-inset-right))
+    max(1.25rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+}
+
+/* ─────────────────────────────────────────────────────────── pantallas ─── */
+
+.pantalla { display: none; }
+.pantalla.activa { display: block; animation: entrar .32s ease both; }
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.contenido {
+  max-width: 34rem;
+  margin: 0 auto;
+  min-height: calc(100dvh - 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+.contenido.ancho { max-width: 46rem; justify-content: flex-start; padding-top: 2rem; }
+
+/* ──────────────────────────────────────────────────────── tipografía ─── */
+
+h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0; }
+h1 { font-size: clamp(2rem, 8vw, 2.9rem); }
+h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+
+.titulo-grande { font-size: clamp(2.8rem, 14vw, 4.5rem); letter-spacing: -0.02em; }
+
+.ojo {
+  margin: 0;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.bajada { margin: 0; color: var(--texto-tenue); font-size: 1.05rem; line-height: 1.5; }
+.nota { margin: .5rem 0 0; color: var(--texto-tenue); font-size: .88rem; }
+
+/* ───────────────────────────────────────────────────────────── botones ─── */
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.principal {
+  padding: 1.1rem 1.5rem;
+  background: var(--acento);
+  color: #17130a;
+  border-radius: var(--radio);
+  font-weight: 650;
+  font-size: 1.1rem;
+  transition: transform .12s ease, background .18s ease;
+}
+.principal:active { transform: scale(.97); background: var(--acento-oscuro); }
+.principal:disabled { opacity: .35; cursor: default; }
+.principal.grande { padding: 1.4rem; font-size: 1.3rem; }
+
+.enlace {
+  padding: .65rem;
+  color: var(--texto-tenue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: .95rem;
+}
+.enlace:active { color: var(--texto); }
+.enlace.tenue { font-size: .88rem; }
+.enlace.peligro { color: var(--peligro); }
+
+/* ─────────────────────────────────────────────────────────── servicios ─── */
+
+.servicios { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+
+.servicio {
+  padding: 1.25rem .75rem;
+  background: var(--fondo-alto);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  font-size: 1rem;
+  font-weight: 550;
+  text-align: center;
+  transition: border-color .18s ease, background .18s ease;
+}
+.servicio[aria-pressed="true"] {
+  border-color: var(--acento);
+  background: var(--fondo-alto-2);
+}
+.servicio[aria-pressed="true"]::after { content: " ✓"; color: var(--acento); }
+
+/* ────────────────────────────────────────────────────────── preguntas ─── */
+
+.pregunta-layout { justify-content: space-between; padding: 2rem 0; }
+
+.marcador {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+.quedan { color: var(--texto-tenue); letter-spacing: .06em; }
+
+.pregunta {
+  font-size: clamp(1.9rem, 7.5vw, 2.7rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: auto 0;
+}
+
+.opciones { display: flex; flex-direction: column; gap: .7rem; }
+
+.opcion {
+  width: 100%;
+  padding: 1.25rem 1.35rem;
+  background: var(--fondo-alto);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  text-align: left;
+  font-size: 1.12rem;
+  line-height: 1.35;
+  transition: transform .12s ease, border-color .18s ease, background .18s ease;
+}
+.opcion:active {
+  transform: scale(.98);
+  border-color: var(--acento);
+  background: var(--fondo-alto-2);
+}
+
+/* ───────────────────────────────────────────────────────── resultados ─── */
+
+.finalistas { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.tarjeta {
+  display: grid;
+  grid-template-columns: 106px 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--fondo-alto);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.poster {
+  width: 106px;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  background: var(--fondo-alto-2);
+  object-fit: cover;
+}
+
+.tarjeta h3 { margin: 0; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; line-height: 1.2; }
+.ficha { margin: .3rem 0 0; color: var(--texto-tenue); font-size: .85rem; }
+.porque { margin: .6rem 0 0; font-size: .98rem; line-height: 1.4; color: var(--acento); }
+.donde { margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+
+.chip {
+  padding: .28rem .6rem;
+  background: var(--fondo-alto-2);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font-size: .78rem;
+  color: var(--texto-tenue);
+}
+
+.acciones-tarjeta { display: flex; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
+
+.mini {
+  padding: .5rem .85rem;
+  background: transparent;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font-size: .82rem;
+  color: var(--texto-tenue);
+}
+.mini:active { border-color: var(--acento); color: var(--texto); }
+.mini.elegir { border-color: var(--acento); color: var(--acento); font-weight: 600; }
+
+.acciones-final { display: flex; flex-direction: column; gap: .5rem; margin-top: 1.5rem; }
+
+/* ─────────────────────────────────────────────────────────── filtros ──── */
+
+.filtros {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  padding: 1.15rem;
+  background: var(--fondo-alto);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+.filtros.oculto { display: none; }
+
+.campo { display: flex; flex-direction: column; gap: .35rem; font-size: .85rem; color: var(--texto-tenue); }
+
+.campo select {
+  padding: .8rem;
+  background: var(--fondo-alto-2);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* ───────────────────────────────────────────────────────── historial ──── */
+
+.historial { display: flex; flex-direction: column; gap: .5rem; margin: 1rem 0; }
+
+.fila-historial {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: .85rem 1rem;
+  background: var(--fondo-alto);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  font-size: .95rem;
+}
+.fila-historial .estado { color: var(--texto-tenue); font-size: .8rem; white-space: nowrap; }
+
+/* ─────────────────────────────────────────────────────────────── varios ── */
+
+.pie { display: flex; justify-content: center; gap: 1.25rem; margin-top: auto; padding-top: 1.5rem; }
+
+.cargando {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--fondo);
+  color: var(--texto-tenue);
+  font-size: 1rem;
+  z-index: 10;
+}
+.cargando.listo { display: none; }
+
+.vacio { color: var(--texto-tenue); text-align: center; padding: 2rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pantalla.activa { animation: none; }
+  * { transition: none !important; }
+}

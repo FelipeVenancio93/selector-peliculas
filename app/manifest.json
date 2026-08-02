@@ -1,0 +1,16 @@
+{
+  "name": "¿Qué veo?",
+  "short_name": "¿Qué veo?",
+  "description": "Tres preguntas raras y una película para ver esta noche, de las que ya podés ver.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0d10",
+  "theme_color": "#0d0d10",
+  "icons": [
+    { "src": "img/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "img/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

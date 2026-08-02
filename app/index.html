@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d10">
+<title>¿Qué veo?</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono.svg">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════ 1. SERVICIOS ══════════════════════════ -->
+<section id="pantalla-servicios" class="pantalla activa">
+  <div class="contenido">
+    <p class="ojo">Una vez y listo</p>
+    <h1>¿Qué tenés pago?</h1>
+    <p class="bajada">Solo te vamos a ofrecer películas que puedas ver ahora mismo.</p>
+
+    <div id="lista-servicios" class="servicios"></div>
+
+    <button id="btn-guardar-servicios" class="principal" disabled>Listo</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ 2. INICIO ═════════════════════════════ -->
+<section id="pantalla-inicio" class="pantalla">
+  <div class="contenido">
+    <h1 class="titulo-grande">¿Qué veo?</h1>
+    <p class="bajada" id="resumen-catalogo"></p>
+
+    <button id="btn-empezar" class="principal grande">Preguntame</button>
+
+    <button id="btn-toggle-filtros" class="enlace">Acotar la búsqueda</button>
+
+    <div id="filtros" class="filtros oculto">
+      <label class="campo">
+        <span>Década</span>
+        <select id="f-decada">
+          <option value="">Cualquiera</option>
+          <option value="clasico">Hasta 1969</option>
+          <option value="1970s">1970s</option>
+          <option value="1980s">1980s</option>
+          <option value="1990s">1990s</option>
+          <option value="2000s">2000s</option>
+          <option value="2010s">2010s</option>
+          <option value="2020s">2020s</option>
+        </select>
+      </label>
+
+      <label class="campo">
+        <span>Género</span>
+        <select id="f-genero"><option value="">Cualquiera</option></select>
+      </label>
+
+      <label class="campo">
+        <span>Duración máxima</span>
+        <select id="f-duracion">
+          <option value="">Sin límite</option>
+          <option value="90">Hasta 1h 30</option>
+          <option value="110">Hasta 1h 50</option>
+          <option value="130">Hasta 2h 10</option>
+        </select>
+      </label>
+
+      <p id="filtros-cuenta" class="nota"></p>
+    </div>
+
+    <div class="pie">
+      <button id="btn-cambiar-servicios" class="enlace tenue">Cambiar servicios</button>
+      <button id="btn-ver-historial" class="enlace tenue">Mi historial</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ 3. PREGUNTA ═══════════════════════════ -->
+<section id="pantalla-pregunta" class="pantalla">
+  <div class="contenido pregunta-layout">
+    <div class="marcador">
+      <span id="ronda-num"></span>
+      <span id="quedan" class="quedan"></span>
+    </div>
+
+    <h2 id="texto-pregunta" class="pregunta"></h2>
+
+    <div id="opciones" class="opciones"></div>
+
+    <button id="btn-cancelar" class="enlace tenue">Dejalo</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ 4. RESULTADO ══════════════════════════ -->
+<section id="pantalla-resultado" class="pantalla">
+  <div class="contenido ancho">
+    <p class="ojo">Tres. Elegí una.</p>
+    <div id="finalistas" class="finalistas"></div>
+
+    <div class="acciones-final">
+      <button id="btn-otra-ronda" class="principal">Otra ronda</button>
+      <button id="btn-volver-inicio" class="enlace tenue">Volver al principio</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ 5. HISTORIAL ══════════════════════════ -->
+<section id="pantalla-historial" class="pantalla">
+  <div class="contenido ancho">
+    <h2>Mi historial</h2>
+    <div id="lista-historial" class="historial"></div>
+    <div class="pie">
+      <button id="btn-borrar-historial" class="enlace peligro">Borrar todo</button>
+      <button id="btn-salir-historial" class="enlace">Volver</button>
+    </div>
+  </div>
+</section>
+
+<div id="cargando" class="cargando">Cargando el catálogo…</div>
+
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>

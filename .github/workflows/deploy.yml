@@ -1,0 +1,44 @@
+# Publica app/ en GitHub Pages.
+#
+# Se despliega SOLO la carpeta app/: el resto del repo (scripts, data cruda,
+# banco fuente) no tiene por qué estar en internet. `npm run build` ya deja
+# movies.json y bank.json adentro de app/, así que la carpeta es autocontenida.
+name: Deploy a GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite dispararlo a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si se pushea dos veces seguidas, que gane el último y no se pisen.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar que el catálogo esté commiteado
+        run: |
+          test -f app/movies.json || { echo "Falta app/movies.json — corré 'npm run build' y commiteá"; exit 1; }
+          test -f app/bank.json   || { echo "Falta app/bank.json — corré 'npm run build' y commiteá"; exit 1; }
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
