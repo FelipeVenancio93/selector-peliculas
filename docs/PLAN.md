@@ -156,13 +156,30 @@ La entropía de 0,938 confirma que la selección por partición funciona: casi n
 
 ---
 
-## Etapa 7 — Deploy y mantenimiento ⬜
+## Etapa 7 — Deploy y mantenimiento ✅
 
-- [ ] Repo en GitHub + GitHub Pages
-- [ ] `npm run refresh` — reejecuta el pipeline completo, solo etiqueta lo nuevo
-- [ ] Nota en el README sobre cada cuánto conviene refrescar (los catálogos rotan; ~cada 2-3 meses)
+- [x] Repo público: [github.com/FelipeVenancio93/selector-peliculas](https://github.com/FelipeVenancio93/selector-peliculas)
+- [x] GitHub Actions publica **solo `app/`** — scripts y data cruda no van a internet
+- [x] `npm run refresh` reejecuta el pipeline y solo etiqueta lo nuevo
+- [x] README con instrucciones de mantenimiento
 
-**Verificable:** URL pública funcionando.
+**Verificable:** ✅ **https://felipevenancio93.github.io/selector-peliculas/** — flujo completo probado contra producción: 5 servicios → 3 preguntas → 3 finalistas, service worker `activated`, cache `selector-app-v1` con los 9 archivos esenciales.
+
+**Traspié del deploy:** el primer run del workflow falló porque el push ocurrió antes de habilitar Pages (`Get Pages site failed`). Se activó Pages con source = GitHub Actions y se relanzó: verde en 19 s. Si algún día se recrea el repo, habilitar Pages **antes** del primer push.
+
+**Auditoría de secretos antes del push:** `.env` ignorado, `.env.example` con valores vacíos, cero coincidencias de `sk-ant-*` o del token de TMDb en el contenido commiteado. `data/enriched.json` sí se commitea a propósito: costó USD 1,86 producirlo y no tiene sentido volver a pagarlo.
+
+### Rutina de refresco (cada 2-3 meses)
+
+```bash
+npm run check            # los provider IDs cambian cuando las marcas se fusionan
+rm -rf data/raw/cache    # si no, seguís leyendo respuestas viejas
+npm run refresh
+# subir VERSION en app/sw.js  ← si no, el usuario se queda con el catálogo viejo
+git add -A && git commit -m "refresco de catálogo" && git push
+```
+
+El push dispara el deploy solo.
 
 ---
 
