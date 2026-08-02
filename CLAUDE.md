@@ -120,6 +120,34 @@ Definido en `scripts/lib/schema.js`. **Es la fuente única de verdad**: el scrip
 
 `tmdb_id`, `titulo`, `titulo_original`, `anio`, `paises[]`, `idioma`, `duracion`, `generos[]`, `director`, `sinopsis`, `poster`, `rating`, `votos`, `providers[]`
 
+## Las dos estrategias
+
+Conviven porque sirven a momentos distintos. Ninguna es "la correcta".
+
+| | **Zapping** (default) | **A fondo** |
+|---|---|---|
+| Punto de partida | 30 al azar | Todo el catálogo disponible |
+| Preguntas | 3 | 5 |
+| Mecánica | poda 30 → 12 → 6 → 3 | acumula puntaje, nadie se elimina |
+| Resultado | las mejores de las 30 sorteadas | **la mejor coincidencia real** |
+
+Medido sobre 600 sesiones (`node scripts/comparar_estrategias.js`):
+
+| | Zapping | A fondo |
+|---|---|---|
+| Afinidad de la ganadora | 77,9 | **84,3** |
+| Cuánto le faltó a la mejor posible | 11,3 | **0,0** |
+| Cobertura del catálogo | **86,5%** | 47,8% |
+| Las 20 más frecuentes acaparan | **8,2%** | 24,3% |
+
+**A fondo es objetivamente mejor en lo que promete** — devuelve *la* mejor coincidencia, no la mejor de 30 sorteadas. **Zapping es mejor en variedad**: con respuestas parecidas, A fondo repite.
+
+Detalles de implementación de A fondo:
+- Nadie se elimina. Una película que falla una pregunta puede recuperarse acertando las otras cuatro.
+- Las preguntas se eligen midiendo entropía sobre las **mejores 120 acumuladas**, no sobre las 800. Sin eso la pregunta 2 se elegiría contra el mismo pool que la 1 y dejaría de adaptarse.
+- Los empates en el puesto 3 se sortean.
+- **5 preguntas es el punto elegido**: con 4 la cobertura cae a 37%, con 7 se nota la demora sin ganar afinidad.
+
 ## Cómo funciona el motor (runtime)
 
 1. **Filtro de servicios** → subset del catálogo (`providers` ∩ servicios del usuario).

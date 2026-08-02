@@ -54,6 +54,10 @@ export const SERVICIOS = {
   max:     { nombre: 'Max',         tmdb_id: 1899, nombre_tmdb: 'HBO Max' },
   prime:   { nombre: 'Prime Video', tmdb_id: 119,  nombre_tmdb: 'Amazon Prime Video' },
   mubi:    { nombre: 'MUBI',        tmdb_id: 11,   nombre_tmdb: 'MUBI' },
+  // 350 es "Apple TV", el de suscripción (el ex Apple TV+). NO confundir con
+  // "Apple TV Store" (id 2), que es alquiler y compra — igual quedaría afuera
+  // porque solo tomamos `flatrate`, pero conviene tenerlo claro.
+  apple:   { nombre: 'Apple TV+',   tmdb_id: 350,  nombre_tmdb: 'Apple TV' },
 };
 
 /** Solo nos interesa lo incluido en la suscripción, no alquiler ni compra. */

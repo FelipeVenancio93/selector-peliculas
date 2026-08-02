@@ -262,3 +262,39 @@ Las preguntas actuales son deliberadamente oblicuas ("Hay una ventana en la pel�
 - Compartir el resultado
 - Sumar servicios (Apple TV+ 350, Paramount+ 531, VIX 457 — los IDs ya están relevados)
 - Reemplazar `tamano_mundo`, que quedó redundante y el motor nunca elige
+
+---
+
+## Etapa 9 — Estrategia "a fondo" y Apple TV+ ✅
+
+### 9a. Segunda estrategia: A fondo ✅
+
+Idea de Felipe: en vez de sortear 30 y podar, competir **todo el catálogo**, hacer más preguntas y devolver las 3 de mayor afinidad, sorteando los empates.
+
+Se construyó (`crearSesionAfinidad`) y se midió contra la actual antes de decidir nada (`scripts/comparar_estrategias.js`, 600 sesiones):
+
+| | Zapping | A fondo (5 preguntas) |
+|---|---|---|
+| Afinidad de la ganadora | 77,9 | **84,3** |
+| Cuánto le faltó a la mejor posible | 11,3 | **0,0** |
+| Cobertura del catálogo | **86,5%** | 47,8% |
+| Las 20 más frecuentes acaparan | **8,2%** | 24,3% |
+| Primeras preguntas distintas | **41** | 6 |
+
+**Veredicto: conviven.** A fondo gana en lo que promete (ese 0,0 es literal: devuelve *la* mejor coincidencia; el zapping deja 11,3 puntos sobre la mesa porque la mejor muchas veces ni entró en las 30). Zapping gana en variedad y sorpresa. Son momentos distintos.
+
+**Bug encontrado al medir:** en modo a fondo salían solo **3 primeras preguntas distintas** en 600 sesiones. Causa: la ronda 1 siempre evalúa el mismo pool completo, así que el ranking de entropía es idéntico y `elegirPregunta` sorteaba entre el podio fijo. Se cambió a sortear entre **todas las que quedan dentro de 0,04 de la mejor** — si varias parten igual de bien, no hay razón para preferir una. Pasó de 3 a 6, y la cobertura de 34% a 47,8%.
+
+**5 preguntas** es el punto elegido: con 4 la cobertura cae a 37,3%, con 7 se nota la demora sin ganar afinidad.
+
+### 9b. Apple TV+ ✅
+
+Sexto servicio. `Apple TV` (id 350) es el de suscripción; `Apple TV Store` (id 2) es alquiler y queda afuera por el filtro `flatrate`.
+
+**Problema encontrado y corregido:** Apple tiene solo 79 películas en Argentina y casi todas de 2020s. El reparto por bucket (servicio × década) premia a los catálogos repartidos en el tiempo, así que a Apple le tocaban **28** de sus 61 elegibles — alguien que pagara solo Apple se quedaba con un catálogo inusable.
+
+Se agregó un **piso por servicio** (`MINIMO_POR_SERVICIO = 60`) que corre antes del reparto por bucket, del servicio más escaso al más grande. Apple pasó de 28 a **53**.
+
+Etiquetar las 98 películas nuevas costó **USD 0,33** — el cache incremental no volvió a tocar las 800 ya etiquetadas.
+
+Verificado el peor caso (usuario que solo paga Apple, 53 películas): 200/200 sesiones completas en las dos estrategias.

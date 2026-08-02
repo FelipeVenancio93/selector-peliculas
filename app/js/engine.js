@@ -244,9 +244,19 @@ export function elegirPregunta(pool, preguntas, usadas = [], rng = Math.random) 
   // Una pregunta que no parte nada no aporta información; la salteamos salvo
   // que sea lo único que queda.
   const utiles = evaluadas.filter((e) => e.entropia > 0.15);
-  const finalistas = (utiles.length ? utiles : evaluadas).slice(0, 3);
+  const ranking = utiles.length ? utiles : evaluadas;
 
-  return finalistas[Math.floor(rng() * finalistas.length)].pregunta;
+  // Se sortea entre TODAS las que parten casi igual de bien, no entre las 3
+  // primeras. Con un pool grande hay decenas de preguntas con entropía ~0,99:
+  // quedarse con el podio fijo hacía que la primera pregunta fuera casi siempre
+  // la misma (3 distintas en 600 sesiones). Si varias empatan en información,
+  // no hay razón para preferir una.
+  const MARGEN = 0.04;
+  const corte = ranking[0].entropia - MARGEN;
+  const finalistas = ranking.filter((e) => e.entropia >= corte);
+  const elegibles = finalistas.length >= 3 ? finalistas : ranking.slice(0, 3);
+
+  return elegibles[Math.floor(rng() * elegibles.length)].pregunta;
 }
 
 // ----------------------------------------------------------------- podado
@@ -389,6 +399,109 @@ export function explicar(pelicula, respuestas, yaDichas = new Set()) {
 // ------------------------------------------------------------- orquestador
 
 export const RONDAS = [12, 6, 3]; // tamaño del pool después de cada respuesta
+
+// ═══════════════════════════════════════════════════ estrategia AFINIDAD ═══
+//
+// La alternativa a la ruleta: en vez de muestrear 30 al azar y podar, compite
+// TODO el catálogo disponible. Se hacen más preguntas, se va acumulando el
+// puntaje de cada película, y al final ganan las 3 de mayor afinidad.
+//
+// Ventaja: devuelve la mejor coincidencia real, no la mejor de 30 sorteadas.
+// Costo: dos sesiones con respuestas parecidas devuelven lo mismo — la sorpresa
+// del zapping se pierde. Por eso conviven las dos estrategias.
+
+export const RONDAS_AFINIDAD = 5;
+
+// Las preguntas se eligen midiendo entropía sobre las mejores N acumuladas,
+// no sobre las 800. Sin esto la pregunta 2 se elegiría contra el mismo pool
+// que la 1 y dejaría de adaptarse a lo que venís respondiendo.
+const ATENCION = 120;
+
+/** Reparte las 3 finalistas rompiendo empates al azar. */
+function top3ConDesempate(ordenadas, puntaje, rng) {
+  const elegidas = [];
+  let i = 0;
+  while (elegidas.length < 3 && i < ordenadas.length) {
+    const valor = puntaje(ordenadas[i]);
+    const grupo = [];
+    while (i < ordenadas.length && puntaje(ordenadas[i]) === valor) grupo.push(ordenadas[i++]);
+
+    // El grupo entra completo, o se sortea quién ocupa los lugares que quedan.
+    const lugares = 3 - elegidas.length;
+    elegidas.push(...(grupo.length <= lugares ? grupo : mezclar(grupo, rng).slice(0, lugares)));
+  }
+  return elegidas;
+}
+
+export function crearSesionAfinidad({
+  catalogo,
+  preguntas,
+  servicios,
+  filtros,
+  historial = {},
+  semilla,
+  personas = 1,
+  rondas = RONDAS_AFINIDAD,
+}) {
+  const rng = semilla != null ? crearRng(semilla) : Math.random;
+
+  const vistas = new Set(historial.vistas ?? []);
+  const descartadas = new Set(historial.descartadas ?? []);
+
+  // Compite todo lo disponible, menos lo que ya descartaste explícitamente.
+  const universo = aplicarFiltros(filtrarPorServicios(catalogo, servicios), filtros).filter(
+    (p) => !vistas.has(p.id) && !descartadas.has(p.id)
+  );
+
+  const acumulado = new Map(universo.map((p) => [p.id, 0]));
+  const respuestas = [];
+  let ronda = 0;
+
+  const ordenadas = () =>
+    [...universo].sort((a, b) => acumulado.get(b.id) - acumulado.get(a.id));
+
+  return {
+    get universo() { return universo; },
+    get pool() { return ordenadas().slice(0, ATENCION); },
+    get respuestas() { return respuestas; },
+    get ronda() { return ronda; },
+    get rondas() { return rondas; },
+    get personas() { return personas; },
+    get terminada() { return ronda >= rondas; },
+
+    proximaPregunta() {
+      if (this.terminada) return null;
+      const atencion = ronda === 0 ? universo : ordenadas().slice(0, ATENCION);
+      return elegirPregunta(atencion, preguntas, respuestas.map((r) => r.pregunta), rng);
+    },
+
+    responder(pregunta, indices) {
+      const lista = Array.isArray(indices) ? indices : [indices];
+      const opciones = lista.map((i) => pregunta.opciones[i]);
+      respuestas.push({ pregunta, opciones, opcion: opciones[0] });
+
+      // Nadie se elimina: solo suma. Una película que falló una pregunta puede
+      // recuperarse si acierta las otras cuatro.
+      for (const p of universo) {
+        acumulado.set(p.id, acumulado.get(p.id) + puntuarConjunto(p, opciones));
+      }
+      ronda++;
+      return universo;
+    },
+
+    finalistas() {
+      const puntaje = (p) => Math.round(acumulado.get(p.id) * 100) / 100;
+      const tres = top3ConDesempate(ordenadas(), puntaje, rng);
+      const yaDichas = new Set();
+      return tres.map((p) => ({
+        ...p,
+        afinidad: Math.round(acumulado.get(p.id) / Math.max(1, respuestas.length)),
+        porque: explicar(p, respuestas, yaDichas),
+        coincidencia: personas > 1 && hayCoincidencia(p, respuestas),
+      }));
+    },
+  };
+}
 
 /**
  * Crea una sesión. La UI llama a `responder()` una vez por ronda.

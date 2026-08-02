@@ -6,7 +6,13 @@
  * Si ves las películas, elegís por película en vez de por ánimo, y se rompe
  * el mecanismo. Los posters aparecen recién en la pantalla final.
  */
-import { crearSesion, aplicarFiltros, filtrarPorServicios } from './engine.js';
+import {
+  crearSesion,
+  crearSesionAfinidad,
+  aplicarFiltros,
+  filtrarPorServicios,
+  RONDAS_AFINIDAD,
+} from './engine.js';
 import * as almacen from './storage.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -19,6 +25,7 @@ let sesion = null;
 let preguntaActual = null;
 let modo = 'cripticas'; // 'cripticas' | 'directas'
 let personas = 1;       // 1 | 2
+let estrategia = 'zapping'; // 'zapping' | 'afondo'
 
 // En modo dos personas la MISMA pregunta se contesta dos veces (se pasa el
 // teléfono) y recién ahí se poda. Acá se juntan las respuestas de la ronda.
@@ -59,6 +66,7 @@ async function iniciar() {
   pintarModo();
   personas = almacen.leerPersonas();
   pintarPersonas();
+  estrategia = almacen.leerEstrategia();
 
   servicios = almacen.leerServicios();
   $('#cargando').classList.add('listo');
@@ -130,6 +138,11 @@ const NOTA_MODO = {
   directas: 'Las mismas preguntas, dichas sin vueltas.',
 };
 
+const NOTA_ESTRATEGIA = {
+  zapping: '30 películas al azar y 3 preguntas. Sorprende más.',
+  afondo: `Compiten las 800 y son ${RONDAS_AFINIDAD} preguntas. Devuelve la mejor coincidencia real, pero con respuestas parecidas repite.`,
+};
+
 const NOTA_PERSONAS = {
   1: 'Tres preguntas y listo.',
   2: 'Cada pregunta la contestan los dos, pasándose el teléfono. Gana la que menos disguste a alguno, no el promedio.',
@@ -138,6 +151,17 @@ const NOTA_PERSONAS = {
 function pintarModo() {
   $$('.modo-op').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
   $('#modo-nota').textContent = NOTA_MODO[modo];
+}
+
+function pintarEstrategia() {
+  $$('.estrategia-op').forEach((b) =>
+    b.setAttribute('aria-pressed', String(b.dataset.estrategia === estrategia))
+  );
+  const n = disponibles();
+  $('#estrategia-nota').textContent =
+    estrategia === 'afondo'
+      ? `Compiten las ${n} y son ${RONDAS_AFINIDAD} preguntas. Devuelve la mejor coincidencia real, pero con respuestas parecidas repite.`
+      : NOTA_ESTRATEGIA.zapping;
 }
 
 function pintarPersonas() {
@@ -151,6 +175,7 @@ function actualizarResumen() {
   const n = disponibles();
   const nombres = servicios.map((s) => DATOS.servicios[s]).join(', ');
   $('#resumen-catalogo').textContent = `${n} películas en ${nombres}.`;
+  pintarEstrategia(); // la nota de "a fondo" cita el total disponible
 }
 
 function actualizarCuentaFiltros() {
@@ -167,7 +192,8 @@ function actualizarCuentaFiltros() {
 
 function empezar() {
   respuestasRonda = [];
-  sesion = crearSesion({
+  const crear = estrategia === 'afondo' ? crearSesionAfinidad : crearSesion;
+  sesion = crear({
     catalogo: DATOS.peliculas,
     preguntas: PREGUNTAS,
     servicios,
@@ -191,8 +217,15 @@ function siguientePregunta() {
 
 /** Repinta la pregunta actual. En modo dos, se llama una vez por persona. */
 function pintarPregunta() {
-  $('#ronda-num').textContent = `Pregunta ${sesion.ronda + 1} de 3`;
-  $('#quedan').textContent = `${sesion.pool.length} candidatas`;
+  const total = estrategia === 'afondo' ? RONDAS_AFINIDAD : 3;
+  $('#ronda-num').textContent = `Pregunta ${sesion.ronda + 1} de ${total}`;
+
+  // En "a fondo" nadie se elimina: el contador de candidatas mentiría. Se
+  // muestra cuántas están compitiendo, que es lo que de verdad pasa.
+  $('#quedan').textContent =
+    estrategia === 'afondo'
+      ? `${sesion.universo.length} compitiendo`
+      : `${sesion.pool.length} candidatas`;
   $('#texto-pregunta').textContent = textoPregunta(preguntaActual);
 
   const turno = $('#turno');
@@ -373,6 +406,14 @@ function conectarEventos() {
       personas = Number(b.dataset.personas);
       almacen.guardarPersonas(personas);
       pintarPersonas();
+    };
+  });
+
+  $$('.estrategia-op').forEach((b) => {
+    b.onclick = () => {
+      estrategia = b.dataset.estrategia;
+      almacen.guardarEstrategia(estrategia);
+      pintarEstrategia();
     };
   });
 

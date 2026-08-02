@@ -15,6 +15,7 @@ const PATRONES = {
   max: [/^max$/i, /^hbo max$/i],
   prime: [/^amazon prime video$/i, /^prime video$/i],
   mubi: [/^mubi$/i],
+  apple: [/^apple tv$/i, /^apple tv+$/i],
 };
 
 console.log(`\nRegión: ${WATCH_REGION}\n`);

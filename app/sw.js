@@ -11,7 +11,7 @@
  * IMPORTANTE: subir VERSION cada vez que se regenera movies.json, si no el
  * usuario se queda con el catálogo viejo para siempre.
  */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE_APP = `selector-app-${VERSION}`;
 const CACHE_POSTERS = 'selector-posters';
 const MAX_POSTERS = 300;

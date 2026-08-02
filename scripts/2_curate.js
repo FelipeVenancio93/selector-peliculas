@@ -36,6 +36,17 @@ const PESO_PRIOR = 150;
 // que 800 con 50 de relleno.
 const SCORE_MINIMO = 6.5;
 
+// Piso por servicio, antes del reparto por bucket.
+//
+// El round-robin reparte por (servicio × década), lo que premia a los catálogos
+// repartidos en el tiempo y castiga a los concentrados. Apple TV+ es casi todo
+// 2020s: tenía 61 películas disponibles y el reparto le daba solo 28. Alguien
+// que paga únicamente Apple se quedaba con un catálogo inusable.
+//
+// Este piso corre primero y le asegura a cada servicio sus mejores N (o todas
+// las que tenga, si tiene menos). El bucket reparte lo que sobra.
+const MINIMO_POR_SERVICIO = 60;
+
 const crudas = JSON.parse(await readFile('data/raw/peliculas.json', 'utf8'));
 const overrides = JSON.parse(await readFile('data/overrides.json', 'utf8'));
 
@@ -144,6 +155,30 @@ for (const p of limpias) {
   }
 }
 if (forzadas.size) console.log(`Forzadas por override: ${forzadas.size}`);
+
+// Piso por servicio: del más escaso al más grande, para que el escaso elija
+// primero cuando una película está en varios.
+const porEscasez = Object.keys(SERVICIOS).sort(
+  (a, b) => tamanoCatalogo[a] - tamanoCatalogo[b]
+);
+
+console.log('\nPiso por servicio:');
+for (const clave of porEscasez) {
+  const suyas = limpias
+    .filter((p) => p.providers.includes(clave))
+    .sort((a, b) => b._score - a._score);
+
+  const yaTiene = () => seleccionadas.filter((p) => p.providers.includes(clave)).length;
+  let agregadas = 0;
+  for (const p of suyas) {
+    if (yaTiene() >= MINIMO_POR_SERVICIO) break;
+    if (intentarAgregar(p)) agregadas++;
+  }
+  console.log(
+    `  ${SERVICIOS[clave].nombre.padEnd(14)} ${String(yaTiene()).padStart(3)} aseguradas` +
+      ` (${agregadas} nuevas, de ${suyas.length} disponibles)`
+  );
+}
 
 // Round-robin: cada bucket aporta de a una por vuelta, del mejor al peor.
 const punteros = new Map([...buckets.keys()].map((k) => [k, 0]));

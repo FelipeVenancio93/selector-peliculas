@@ -13,6 +13,7 @@ const CLAVE_SERVICIOS = 'selector:servicios';
 const CLAVE_HISTORIAL = 'selector:historial';
 const CLAVE_MODO = 'selector:modo-preguntas';
 const CLAVE_PERSONAS = 'selector:personas';
+const CLAVE_ESTRATEGIA = 'selector:estrategia';
 const MAX_MOSTRADAS = 250; // más que eso y el muestreo se queda sin de dónde elegir
 
 function leer(clave, porDefecto) {
@@ -66,6 +67,18 @@ export function leerPersonas() {
 
 export function guardarPersonas(n) {
   escribir(CLAVE_PERSONAS, n === 2 ? 2 : 1);
+}
+
+/**
+ * 'zapping' (default) — 30 al azar, 3 preguntas, sorpresa.
+ * 'afondo' — todo el catálogo, 5 preguntas, la mejor coincidencia real.
+ */
+export function leerEstrategia() {
+  return leer(CLAVE_ESTRATEGIA, 'zapping') === 'afondo' ? 'afondo' : 'zapping';
+}
+
+export function guardarEstrategia(e) {
+  escribir(CLAVE_ESTRATEGIA, e === 'afondo' ? 'afondo' : 'zapping');
 }
 
 // ──────────────────────────────────────────────────────────── historial ───
