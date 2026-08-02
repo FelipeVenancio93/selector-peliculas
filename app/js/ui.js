@@ -18,6 +18,11 @@ let servicios = [];
 let sesion = null;
 let preguntaActual = null;
 let modo = 'cripticas'; // 'cripticas' | 'directas'
+let personas = 1;       // 1 | 2
+
+// En modo dos personas la MISMA pregunta se contesta dos veces (se pasa el
+// teléfono) y recién ahí se poda. Acá se juntan las respuestas de la ronda.
+let respuestasRonda = [];
 
 /**
  * Devuelve el texto según el modo, con fallback al críptico.
@@ -52,6 +57,8 @@ async function iniciar() {
 
   modo = almacen.leerModo();
   pintarModo();
+  personas = almacen.leerPersonas();
+  pintarPersonas();
 
   servicios = almacen.leerServicios();
   $('#cargando').classList.add('listo');
@@ -123,9 +130,21 @@ const NOTA_MODO = {
   directas: 'Las mismas preguntas, dichas sin vueltas.',
 };
 
+const NOTA_PERSONAS = {
+  1: 'Tres preguntas y listo.',
+  2: 'Cada pregunta la contestan los dos, pasándose el teléfono. Gana la que menos disguste a alguno, no el promedio.',
+};
+
 function pintarModo() {
   $$('.modo-op').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
   $('#modo-nota').textContent = NOTA_MODO[modo];
+}
+
+function pintarPersonas() {
+  $$('.personas-op').forEach((b) =>
+    b.setAttribute('aria-pressed', String(Number(b.dataset.personas) === personas))
+  );
+  $('#personas-nota').textContent = NOTA_PERSONAS[personas];
 }
 
 function actualizarResumen() {
@@ -147,12 +166,14 @@ function actualizarCuentaFiltros() {
 // ─────────────────────────────────────────────────────────── 3. preguntas ──
 
 function empezar() {
+  respuestasRonda = [];
   sesion = crearSesion({
     catalogo: DATOS.peliculas,
     preguntas: PREGUNTAS,
     servicios,
     filtros: leerFiltros(),
     historial: almacen.leerHistorial(),
+    personas,
   });
   siguientePregunta();
 }
@@ -163,9 +184,25 @@ function siguientePregunta() {
   preguntaActual = sesion.proximaPregunta();
   if (!preguntaActual) return mostrarResultado();
 
+  respuestasRonda = [];
+  pintarPregunta();
+  mostrar('pantalla-pregunta');
+}
+
+/** Repinta la pregunta actual. En modo dos, se llama una vez por persona. */
+function pintarPregunta() {
   $('#ronda-num').textContent = `Pregunta ${sesion.ronda + 1} de 3`;
   $('#quedan').textContent = `${sesion.pool.length} candidatas`;
   $('#texto-pregunta').textContent = textoPregunta(preguntaActual);
+
+  const turno = $('#turno');
+  if (personas > 1) {
+    turno.textContent =
+      respuestasRonda.length === 0 ? 'Contesta la persona 1' : 'Pasale el teléfono · persona 2';
+    turno.classList.remove('oculto');
+  } else {
+    turno.classList.add('oculto');
+  }
 
   const cont = $('#opciones');
   cont.innerHTML = '';
@@ -176,12 +213,19 @@ function siguientePregunta() {
     b.onclick = () => responder(i);
     cont.append(b);
   });
-
-  mostrar('pantalla-pregunta');
 }
 
 function responder(indice) {
-  sesion.responder(preguntaActual, indice);
+  respuestasRonda.push(indice);
+
+  // Con dos personas, la primera respuesta no poda: se repinta la misma
+  // pregunta para que conteste la otra. Recién con las dos se avanza.
+  if (respuestasRonda.length < personas) {
+    pintarPregunta();
+    return;
+  }
+
+  sesion.responder(preguntaActual, respuestasRonda);
   siguientePregunta();
 }
 
@@ -227,6 +271,12 @@ function tarjeta(f) {
 
   const donde = document.createElement('div');
   donde.className = 'donde';
+  if (f.coincidencia) {
+    const chip = document.createElement('span');
+    chip.className = 'chip consenso';
+    chip.textContent = '✓ Les cerró a los dos';
+    donde.append(chip);
+  }
   for (const s of f.providers) {
     if (!servicios.includes(s)) continue;
     const chip = document.createElement('span');
@@ -315,6 +365,14 @@ function conectarEventos() {
       modo = b.dataset.modo;
       almacen.guardarModo(modo);
       pintarModo();
+    };
+  });
+
+  $$('.personas-op').forEach((b) => {
+    b.onclick = () => {
+      personas = Number(b.dataset.personas);
+      almacen.guardarPersonas(personas);
+      pintarPersonas();
     };
   });
 

@@ -167,9 +167,24 @@ Score total = promedio ponderado según los pesos del perfil. Se conserva el top
   - **Costo estimado: USD 1-2, una sola vez.** Con Opus 5 serían ~USD 2,50; con Haiku 4.5 ~USD 0,50.
   - Prompt caching en el system prompt (la rúbrica de atributos es larga y se repite en cada request).
 
+## Los dos modos de pregunta
+
+Cada pregunta tiene **dos redacciones**: `texto` (críptica, el default) y `texto_literal` (directa), y cada opción tiene `label` y `label_literal`. El usuario elige con un interruptor en el inicio.
+
+**Regla inviolable: las dos redacciones comparten el mismo perfil** (`ejes`, `cats`, `pesos`). Solo cambia el texto. Por eso el motor no se entera del modo — lee el perfil y nunca el texto — y los resultados son idénticos en ambos. Si alguna vez hace falta que una versión apunte a otra cosa, **no es una redacción alternativa: es otra pregunta**, y va como entrada nueva del banco.
+
+Al escribir la versión literal, cuidado cuando el perfil mueve varios ejes: nombrar solo el dominante está bien, pero si la promesa queda muy por debajo de lo que la opción hace, conviene partir la pregunta en dos.
+
+## Modo dos personas
+
+Con `personas: 2`, la misma pregunta la contestan las dos antes de podar, y el puntaje **no es el promedio**: es `0,7 × peor + 0,3 × promedio`. Promediar produce el compromiso que no le gusta a nadie — pesa más evitar que alguien la pase mal que maximizar la suma.
+
+El motor ya soporta N personas (`puntuarConjunto` recibe un array); el límite de 2 está solo en la interfaz.
+
 ## Reglas de la interfaz
 
 - **Las preguntas van a ciegas.** Nada de posters, títulos ni sinopsis mientras se responde. Si el usuario ve las películas, elige por película en vez de por ánimo y el mecanismo entero pierde sentido. Lo único que se muestra es el contador de candidatas.
+- **Ninguna opción puede quedar sin perfil.** Una opción con `ejes: {}` y sin `cats` baja la entropía de toda la pregunta y hace que el motor **nunca la elija**. Ya pasó con `subtitulos` y `vieja_o_nueva`. Si querés un "me da igual", sabé que le estás costando visibilidad a esa pregunta.
 - **`engine.js` no toca el DOM.** Ni `document`, ni `fetch`, ni `localStorage`. Todo eso vive en `ui.js` y `storage.js`. Así el motor se testea desde Node.
 - **Al regenerar `movies.json`, subir `VERSION` en `app/sw.js`.** El service worker cachea el catálogo; sin bump, el usuario se queda con el viejo para siempre.
 - **`npm run build` copia `bank.json` a `app/`.** Lo que se despliega tiene que ser autocontenido: la app nunca lee de `questions/` ni de `data/`.

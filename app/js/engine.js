@@ -132,6 +132,53 @@ export function puntuarOpcion(pelicula, opcion) {
   return pesoTotal === 0 ? NEUTRO : suma / pesoTotal;
 }
 
+/**
+ * Puntaje de una película frente a las respuestas de VARIAS personas.
+ *
+ * El criterio no es promediar. Promediar produce el compromiso clásico que no
+ * le gusta a nadie: una película que a uno le encanta y al otro le repugna
+ * saca lo mismo que una tibia para los dos, y la tibia al menos no arruina
+ * la noche. Acá pesa más el que peor la pasa ("least misery"), con el promedio
+ * como desempate para que entre dos que nadie odia gane la que más suma.
+ */
+const PESO_PEOR = 0.7;
+
+export function puntuarConjunto(pelicula, opciones) {
+  const puntajes = opciones.map((o) => puntuarOpcion(pelicula, o));
+  if (puntajes.length === 1) return puntajes[0];
+
+  const peor = Math.min(...puntajes);
+  const promedio = puntajes.reduce((a, b) => a + b, 0) / puntajes.length;
+  return PESO_PEOR * peor + (1 - PESO_PEOR) * promedio;
+}
+
+/**
+ * ¿Le cerró a todos? Marca las finalistas de consenso.
+ *
+ * Se mide por PERSONA, promediando sus propias respuestas — no exigiendo que
+ * cada respuesta suelta supere el umbral. Con 3 rondas × 2 personas eso último
+ * pedía que las 6 dieran alto y casi nunca se cumplía (11% de las sesiones),
+ * lo que hacía inútil el distintivo.
+ */
+// Calibrado con 1.200 tarjetas simuladas de gustos INDEPENDIENTES (el peor
+// caso): 70 marca ~24% de las finalistas. Bajarlo a 62 marcaba el 53% y el
+// distintivo dejaba de significar nada; subirlo a 78 lo volvía inalcanzable (7%).
+// Dos personas reales correlacionan más, así que en uso va a saltar más seguido.
+const UMBRAL_COINCIDENCIA = 70;
+
+export function hayCoincidencia(pelicula, respuestas) {
+  if (!respuestas.length) return false;
+  const cantidad = (respuestas[0].opciones ?? [respuestas[0].opcion]).length;
+  if (cantidad < 2) return false;
+
+  for (let persona = 0; persona < cantidad; persona++) {
+    const suyas = respuestas.map((r) => (r.opciones ?? [r.opcion])[persona]).filter(Boolean);
+    const promedio = suyas.reduce((a, o) => a + puntuarOpcion(pelicula, o), 0) / suyas.length;
+    if (promedio < UMBRAL_COINCIDENCIA) return false;
+  }
+  return true;
+}
+
 /** Índice de la opción que mejor le calza a esta película. */
 function mejorOpcion(pelicula, pregunta) {
   let mejor = 0;
@@ -204,10 +251,14 @@ export function elegirPregunta(pool, preguntas, usadas = [], rng = Math.random) 
 
 // ----------------------------------------------------------------- podado
 
-/** Ordena por afinidad con la respuesta y se queda con las mejores n. */
-export function podar(pool, opcion, n) {
+/**
+ * Ordena por afinidad y se queda con las mejores n.
+ * @param {object|object[]} opciones  una opción, o varias (una por persona).
+ */
+export function podar(pool, opciones, n) {
+  const lista = Array.isArray(opciones) ? opciones : [opciones];
   return [...pool]
-    .map((p) => ({ p, s: puntuarOpcion(p, opcion) }))
+    .map((p) => ({ p, s: puntuarConjunto(p, lista) }))
     .sort((a, b) => b.s - a.s)
     .slice(0, n)
     .map((x) => x.p);
@@ -282,7 +333,10 @@ const FRASES_CATS = {
 export function explicar(pelicula, respuestas, yaDichas = new Set()) {
   const candidatas = [];
 
-  for (const { opcion } of respuestas) {
+  // En modo dos personas cada respuesta trae varias opciones; se explican todas.
+  const todasLasOpciones = respuestas.flatMap((r) => r.opciones ?? [r.opcion]);
+
+  for (const opcion of todasLasOpciones) {
     for (const [eje, objetivo] of Object.entries(opcion.ejes ?? {})) {
       const valor = pelicula[eje];
       if (typeof valor !== 'number' || !FRASES_EJES[eje]) continue;
@@ -339,7 +393,15 @@ export const RONDAS = [12, 6, 3]; // tamaño del pool después de cada respuesta
 /**
  * Crea una sesión. La UI llama a `responder()` una vez por ronda.
  */
-export function crearSesion({ catalogo, preguntas, servicios, filtros, historial, semilla }) {
+export function crearSesion({
+  catalogo,
+  preguntas,
+  servicios,
+  filtros,
+  historial,
+  semilla,
+  personas = 1,
+}) {
   const rng = semilla != null ? crearRng(semilla) : Math.random;
 
   let pool = muestrear(
@@ -356,6 +418,7 @@ export function crearSesion({ catalogo, preguntas, servicios, filtros, historial
     get pool() { return pool; },
     get respuestas() { return respuestas; },
     get ronda() { return ronda; },
+    get personas() { return personas; },
     get terminada() { return ronda >= RONDAS.length || pool.length <= 3; },
 
     proximaPregunta() {
@@ -363,10 +426,15 @@ export function crearSesion({ catalogo, preguntas, servicios, filtros, historial
       return elegirPregunta(pool, preguntas, respuestas.map((r) => r.pregunta), rng);
     },
 
-    responder(pregunta, indiceOpcion) {
-      const opcion = pregunta.opciones[indiceOpcion];
-      respuestas.push({ pregunta, opcion });
-      pool = podar(pool, opcion, RONDAS[ronda]);
+    /**
+     * @param {number|number[]} indices  un índice, o uno por persona.
+     *   La misma pregunta la contestan las dos personas antes de podar.
+     */
+    responder(pregunta, indices) {
+      const lista = Array.isArray(indices) ? indices : [indices];
+      const opciones = lista.map((i) => pregunta.opciones[i]);
+      respuestas.push({ pregunta, opciones, opcion: opciones[0] });
+      pool = podar(pool, opciones, RONDAS[ronda]);
       ronda++;
       return pool;
     },
@@ -374,7 +442,11 @@ export function crearSesion({ catalogo, preguntas, servicios, filtros, historial
     finalistas() {
       // El Set compartido hace que las tres tarjetas destaquen cosas distintas.
       const yaDichas = new Set();
-      return pool.slice(0, 3).map((p) => ({ ...p, porque: explicar(p, respuestas, yaDichas) }));
+      return pool.slice(0, 3).map((p) => ({
+        ...p,
+        porque: explicar(p, respuestas, yaDichas),
+        coincidencia: personas > 1 && hayCoincidencia(p, respuestas),
+      }));
     },
   };
 }

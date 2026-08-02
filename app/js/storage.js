@@ -12,6 +12,7 @@
 const CLAVE_SERVICIOS = 'selector:servicios';
 const CLAVE_HISTORIAL = 'selector:historial';
 const CLAVE_MODO = 'selector:modo-preguntas';
+const CLAVE_PERSONAS = 'selector:personas';
 const MAX_MOSTRADAS = 250; // más que eso y el muestreo se queda sin de dónde elegir
 
 function leer(clave, porDefecto) {
@@ -56,6 +57,15 @@ export function leerModo() {
 
 export function guardarModo(modo) {
   escribir(CLAVE_MODO, modo === 'directas' ? 'directas' : 'cripticas');
+}
+
+/** Cuántas personas van a ver: 1 o 2. */
+export function leerPersonas() {
+  return leer(CLAVE_PERSONAS, 1) === 2 ? 2 : 1;
+}
+
+export function guardarPersonas(n) {
+  escribir(CLAVE_PERSONAS, n === 2 ? 2 : 1);
 }
 
 // ──────────────────────────────────────────────────────────── historial ───

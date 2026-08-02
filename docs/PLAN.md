@@ -183,9 +183,49 @@ El push dispara el deploy solo.
 
 ---
 
+---
+
+## Etapa 8 — Modo literal, banco a 60 y modo dos personas ✅
+
+Las tres cosas que Felipe pidió después del deploy, en su orden.
+
+### 8a. Modo literal ✅
+
+Interruptor en el inicio: **Preguntas raras** (default) / **Preguntas directas**. Las 60 preguntas y sus ~200 opciones tienen las dos redacciones (`texto_literal`, `label_literal`).
+
+Las dos versiones comparten **exactamente el mismo perfil vectorial**. El motor lee `ejes`/`cats`/`pesos` y nunca `texto` ni `label`, así que el modo no puede afectarlo: verificado con 300 sesiones, resultados idénticos. El validador ahora exige ambas redacciones y avisa si alguien las deja iguales.
+
+### 8b. Banco a 60 preguntas ✅
+
++25 preguntas priorizando las familias que tenían una sola (`paleta`, `romance`, `violencia`, `nostalgia` → 3 cada una) y abriendo `epoca` como familia propia.
+
+**Bug de diseño corregido:** `subtitulos` y `vieja_o_nueva` nunca se elegían. Tenían una opción "me da igual" sin perfil, lo que bajaba su entropía por debajo de toda competidora — el motor las descartaba sistemáticamente. Ahora las tres opciones de cada una apuntan a algo.
+
+| | Antes | Ahora |
+|---|---|---|
+| Preguntas | 35 | **60** |
+| En uso | 33 | **59** |
+| Entropía media | 0,938 | **0,967** |
+
+Queda una sin usar: `tamano_mundo`, redundante con las nuevas de geografía. El motor prefiere las que parten mejor — está haciendo lo correcto.
+
+### 8c. Modo dos personas ✅
+
+Interruptor **Solo yo / Somos dos**. Con dos, cada pregunta la contestan ambos (se pasa el teléfono, indicador de turno en pantalla) y recién ahí se poda. Siguen siendo 3 preguntas, 6 taps.
+
+**La decisión de diseño que importa: no se promedia.** Promediar produce el compromiso clásico que no le gusta a nadie — una película que a uno le encanta y al otro le repugna saca lo mismo que una tibia para los dos, y la tibia al menos no arruina la noche. El criterio es `0,7 × peor + 0,3 × promedio`: pesa el que peor la pasa, con el promedio como desempate.
+
+Las finalistas que le cierran a los dos llevan un distintivo **✓ Les cerró a los dos**.
+
+**Calibración del umbral de consenso:** la primera versión exigía que las 6 respuestas superaran el umbral y solo marcaba el 11% de las sesiones — inútil. Se pasó a promediar por persona y se barrió el umbral sobre 1.200 tarjetas simuladas con gustos *independientes* (el peor caso): 62 marcaba el 53% de las tarjetas (pierde sentido), 78 el 7% (inalcanzable). Quedó en **70 → 24%**.
+
+Medido sobre 400 sesiones de gustos independientes: 400/400 terminan bien, el que peor la pasa saca **64,9/100** en promedio con la ganadora, y solo el 10% de las sesiones deja a alguien por debajo de 50.
+
+---
+
 ## Fuera del MVP (para después)
 
-### Modo literal — dos versiones de cada pregunta ⭐ prioridad alta
+### ~~Modo literal — dos versiones de cada pregunta~~ ✅ hecho en la Etapa 8a
 
 Las preguntas actuales son deliberadamente oblicuas ("Hay una ventana en la película. ¿Qué se ve por ahí?"). Está bueno cuando querés jugar, pero a veces uno sabe lo que quiere y el rodeo molesta. Además hay gente a la que directamente le resulta críptico.
 
@@ -216,6 +256,9 @@ Las preguntas actuales son deliberadamente oblicuas ("Hay una ventana en la pel�
 
 - **Modo 1**: buscar dónde está una película puntual
 - Series
-- Perfiles múltiples (vos / vos y tu pareja) — "modo dos personas": intersección de dos sets de respuestas
+- ~~Modo dos personas~~ ✅ hecho en la Etapa 8c
+- **Modo tres o más** — el motor ya soporta N personas (`puntuarConjunto` toma un array); solo falta la interfaz
+- **Modo mixto de preguntas** — alternar una críptica y una directa en la misma sesión
 - Compartir el resultado
-- Sumar servicios (Apple TV+, Paramount+, Crunchyroll)
+- Sumar servicios (Apple TV+ 350, Paramount+ 531, VIX 457 — los IDs ya están relevados)
+- Reemplazar `tamano_mundo`, que quedó redundante y el motor nunca elige

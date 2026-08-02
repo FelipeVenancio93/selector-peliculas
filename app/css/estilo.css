@@ -176,6 +176,20 @@ button {
 }
 .quedan { color: var(--texto-tenue); letter-spacing: .06em; }
 
+/* Indicador de a quién le toca en modo dos personas. */
+.turno {
+  margin: 0;
+  padding: .5rem .9rem;
+  align-self: flex-start;
+  background: var(--fondo-alto-2);
+  border: 1px solid var(--acento);
+  border-radius: 999px;
+  color: var(--acento);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.turno.oculto { display: none; }
+
 .pregunta {
   font-size: clamp(1.9rem, 7.5vw, 2.7rem);
   line-height: 1.15;
@@ -236,6 +250,11 @@ button {
   border-radius: 999px;
   font-size: .78rem;
   color: var(--texto-tenue);
+}
+.chip.consenso {
+  border-color: var(--acento);
+  color: var(--acento);
+  font-weight: 600;
 }
 
 .acciones-tarjeta { display: flex; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
