@@ -15,90 +15,424 @@
     ],
     "_regla": "Las dos redacciones DEBEN compartir el mismo perfil (ejes/cats/pesos). Solo cambia el texto. Así el motor, la entropía y los resultados son idénticos en ambos modos."
   },
-
   "preguntas": [
     {
       "id": "ventana",
       "familia": "clima",
-      "texto": "Hay una ventana en la película. ¿Qué se ve por ahí?",
+      "texto": "Mirás por la ventana antes de arrancar. ¿Qué querés ver?",
       "texto_literal": "¿Qué clima querés que tenga la película?",
       "opciones": [
-        { "label": "Sol que raja la tierra", "label_literal": "Cálido y soleado", "ejes": { "luz": 88 }, "cats": { "clima_visual": ["calido", "arido"] }, "pesos": { "clima_visual": 1.4 } },
-        { "label": "Lluvia que no para", "label_literal": "Lluvioso y gris", "ejes": { "luz": 30 }, "cats": { "clima_visual": ["lluvioso", "frio"] }, "pesos": { "clima_visual": 1.4 } },
-        { "label": "Nieve, o algo parecido al silencio", "label_literal": "Frío, con nieve o naturaleza", "ejes": { "luz": 60, "ritmo": 30 }, "cats": { "clima_visual": ["frio"], "escenario": ["nieve", "naturaleza_salvaje"] } },
-        { "label": "Nada. Es de noche", "label_literal": "Nocturna y oscura", "ejes": { "luz": 12 }, "cats": { "clima_visual": ["neutro", "frio"] } }
+        {
+          "label": "Sol que raja la tierra",
+          "label_literal": "Cálido y soleado",
+          "ejes": {
+            "luz": 88
+          },
+          "cats": {
+            "clima_visual": [
+              "calido",
+              "arido"
+            ]
+          },
+          "pesos": {
+            "clima_visual": 1.4
+          }
+        },
+        {
+          "label": "Lluvia que no para",
+          "label_literal": "Lluvioso y gris",
+          "ejes": {
+            "luz": 30
+          },
+          "cats": {
+            "clima_visual": [
+              "lluvioso",
+              "frio"
+            ]
+          },
+          "pesos": {
+            "clima_visual": 1.4
+          }
+        },
+        {
+          "label": "Nieve, todo blanco",
+          "label_literal": "Frío, con nieve o naturaleza",
+          "ejes": {
+            "luz": 60,
+            "ritmo": 30
+          },
+          "cats": {
+            "clima_visual": [
+              "frio"
+            ],
+            "escenario": [
+              "nieve",
+              "naturaleza_salvaje"
+            ]
+          }
+        },
+        {
+          "label": "Ya es de noche",
+          "label_literal": "Nocturna y oscura",
+          "ejes": {
+            "luz": 12
+          },
+          "cats": {
+            "clima_visual": [
+              "neutro",
+              "frio"
+            ]
+          }
+        }
       ]
     },
     {
       "id": "temperatura_piel",
       "familia": "clima",
-      "texto": "Si la película te tocara la piel, ¿qué temperatura tendría?",
+      "texto": "¿Querés entrar en calor o enfriarte?",
       "texto_literal": "¿Qué temperatura emocional buscás?",
       "opciones": [
-        { "label": "Tibia, como una siesta", "label_literal": "Cálida y relajada", "ejes": { "luz": 72, "tension": 20, "peso_emocional": 30 }, "cats": { "clima_visual": ["calido"] } },
-        { "label": "Fría, como un pasillo de hospital", "label_literal": "Fría y tensa", "ejes": { "luz": 35, "tension": 65 }, "cats": { "clima_visual": ["frio"], "paleta": ["desaturada"] } },
-        { "label": "Ardiendo", "label_literal": "Intensa y acelerada", "ejes": { "tension": 82, "ritmo": 78 }, "cats": { "clima_visual": ["calido", "arido"] } }
+        {
+          "label": "Entrar en calor, tranquilo",
+          "label_literal": "Cálida y relajada",
+          "ejes": {
+            "luz": 72,
+            "tension": 20,
+            "peso_emocional": 30
+          },
+          "cats": {
+            "clima_visual": [
+              "calido"
+            ]
+          }
+        },
+        {
+          "label": "Enfriarme, con algo de tensión",
+          "label_literal": "Fría y tensa",
+          "ejes": {
+            "luz": 35,
+            "tension": 65
+          },
+          "cats": {
+            "clima_visual": [
+              "frio"
+            ],
+            "paleta": [
+              "desaturada"
+            ]
+          }
+        },
+        {
+          "label": "Que me hierva la sangre",
+          "label_literal": "Intensa y acelerada",
+          "ejes": {
+            "tension": 82,
+            "ritmo": 78
+          },
+          "cats": {
+            "clima_visual": [
+              "calido",
+              "arido"
+            ]
+          }
+        }
       ]
     },
     {
       "id": "aire",
       "familia": "clima",
-      "texto": "¿Qué se respira en el aire?",
+      "texto": "Si pudieras estar en otro lugar ahora mismo, ¿dónde?",
       "texto_literal": "¿En qué tipo de ambiente querés que transcurra?",
       "opciones": [
-        { "label": "Polvo y gasolina", "label_literal": "Desierto o ruta", "cats": { "clima_visual": ["arido"], "escenario": ["desierto", "carretera"] }, "pesos": { "escenario": 1.3 } },
-        { "label": "Humedad y neón", "label_literal": "Ciudad lluviosa y nocturna", "ejes": { "luz": 28 }, "cats": { "clima_visual": ["lluvioso"], "escenario": ["urbano"] } },
-        { "label": "Sal, viento, orilla", "label_literal": "Costa o mar", "cats": { "escenario": ["mar"], "clima_visual": ["calido", "neutro"] }, "pesos": { "escenario": 1.5 } },
-        { "label": "Aire acondicionado y café frío", "label_literal": "Interiores urbanos", "cats": { "escenario": ["interior_cerrado", "urbano"], "clima_visual": ["neutro"] } }
+        {
+          "label": "En una ruta, lejos de todo",
+          "label_literal": "Desierto o ruta",
+          "cats": {
+            "clima_visual": [
+              "arido"
+            ],
+            "escenario": [
+              "desierto",
+              "carretera"
+            ]
+          },
+          "pesos": {
+            "escenario": 1.3
+          }
+        },
+        {
+          "label": "En una ciudad de noche",
+          "label_literal": "Ciudad lluviosa y nocturna",
+          "ejes": {
+            "luz": 28
+          },
+          "cats": {
+            "clima_visual": [
+              "lluvioso"
+            ],
+            "escenario": [
+              "urbano"
+            ]
+          }
+        },
+        {
+          "label": "Frente al mar",
+          "label_literal": "Costa o mar",
+          "cats": {
+            "escenario": [
+              "mar"
+            ],
+            "clima_visual": [
+              "calido",
+              "neutro"
+            ]
+          },
+          "pesos": {
+            "escenario": 1.5
+          }
+        },
+        {
+          "label": "Adentro, con la puerta cerrada",
+          "label_literal": "Interiores urbanos",
+          "cats": {
+            "escenario": [
+              "interior_cerrado",
+              "urbano"
+            ],
+            "clima_visual": [
+              "neutro"
+            ]
+          }
+        }
       ]
     },
-
     {
       "id": "adonde_te_lleva",
       "familia": "geografia",
       "texto": "¿Adónde querés que te lleve dos horas?",
       "texto_literal": "¿Dónde querés que transcurra?",
       "opciones": [
-        { "label": "A una ciudad que no duerme", "label_literal": "En una ciudad", "ejes": { "ritmo": 72 }, "cats": { "escenario": ["urbano"] }, "pesos": { "escenario": 1.6 } },
-        { "label": "Al medio de la nada", "label_literal": "En la naturaleza o el campo", "ejes": { "ritmo": 28, "escala": 45 }, "cats": { "escenario": ["naturaleza_salvaje", "desierto", "rural"] }, "pesos": { "escenario": 1.6 } },
-        { "label": "Afuera de este planeta", "label_literal": "En el espacio o el futuro", "ejes": { "fantasia": 85 }, "cats": { "escenario": ["espacio"], "epoca": ["futuro_lejano", "futuro_cercano"] }, "pesos": { "escenario": 1.8 } },
-        { "label": "A un solo cuarto, sin salir nunca", "label_literal": "En un solo lugar cerrado", "ejes": { "escala": 12, "dialogo": 72 }, "cats": { "escenario": ["interior_cerrado"] }, "pesos": { "escenario": 1.8 } }
+        {
+          "label": "A una ciudad que no duerme",
+          "label_literal": "En una ciudad",
+          "ejes": {
+            "ritmo": 72
+          },
+          "cats": {
+            "escenario": [
+              "urbano"
+            ]
+          },
+          "pesos": {
+            "escenario": 1.6
+          }
+        },
+        {
+          "label": "Al medio de la nada",
+          "label_literal": "En la naturaleza o el campo",
+          "ejes": {
+            "ritmo": 28,
+            "escala": 45
+          },
+          "cats": {
+            "escenario": [
+              "naturaleza_salvaje",
+              "desierto",
+              "rural"
+            ]
+          },
+          "pesos": {
+            "escenario": 1.6
+          }
+        },
+        {
+          "label": "Afuera de este planeta",
+          "label_literal": "En el espacio o el futuro",
+          "ejes": {
+            "fantasia": 85
+          },
+          "cats": {
+            "escenario": [
+              "espacio"
+            ],
+            "epoca": [
+              "futuro_lejano",
+              "futuro_cercano"
+            ]
+          },
+          "pesos": {
+            "escenario": 1.8
+          }
+        },
+        {
+          "label": "A un solo cuarto, sin salir nunca",
+          "label_literal": "En un solo lugar cerrado",
+          "ejes": {
+            "escala": 12,
+            "dialogo": 72
+          },
+          "cats": {
+            "escenario": [
+              "interior_cerrado"
+            ]
+          },
+          "pesos": {
+            "escenario": 1.8
+          }
+        }
       ]
     },
     {
       "id": "tamano_mundo",
       "familia": "geografia",
-      "texto": "¿Qué tan grande querés que sea el mundo?",
+      "texto": "¿Querés un mundo chico o uno enorme?",
       "texto_literal": "¿Qué escala querés que tenga la historia?",
       "opciones": [
-        { "label": "Una mesa y cuatro personas", "label_literal": "Íntima: pocos personajes", "ejes": { "escala": 8, "dialogo": 78 }, "cats": { "escenario": ["interior_cerrado"] } },
-        { "label": "Un barrio", "label_literal": "Acotada: un barrio, una comunidad", "ejes": { "escala": 33 }, "cats": { "escenario": ["urbano", "suburbano"] } },
-        { "label": "Un país entero", "label_literal": "Amplia: un país, un conflicto grande", "ejes": { "escala": 68 } },
-        { "label": "Una galaxia", "label_literal": "Épica: escala máxima", "ejes": { "escala": 95, "fantasia": 82 }, "cats": { "escenario": ["espacio"] } }
+        {
+          "label": "Una mesa y cuatro personas",
+          "label_literal": "Íntima: pocos personajes",
+          "ejes": {
+            "escala": 8,
+            "dialogo": 78
+          },
+          "cats": {
+            "escenario": [
+              "interior_cerrado"
+            ]
+          }
+        },
+        {
+          "label": "Un barrio",
+          "label_literal": "Acotada: un barrio, una comunidad",
+          "ejes": {
+            "escala": 33
+          },
+          "cats": {
+            "escenario": [
+              "urbano",
+              "suburbano"
+            ]
+          }
+        },
+        {
+          "label": "Un país entero",
+          "label_literal": "Amplia: un país, un conflicto grande",
+          "ejes": {
+            "escala": 68
+          }
+        },
+        {
+          "label": "Una galaxia",
+          "label_literal": "Épica: escala máxima",
+          "ejes": {
+            "escala": 95,
+            "fantasia": 82
+          },
+          "cats": {
+            "escenario": [
+              "espacio"
+            ]
+          }
+        }
       ]
     },
     {
       "id": "movimiento",
       "familia": "geografia",
-      "texto": "¿La película se queda quieta o se mueve?",
+      "texto": "¿Te querés mover o quedarte quieto?",
       "texto_literal": "¿Qué ritmo y desplazamiento querés?",
       "opciones": [
-        { "label": "En movimiento, siempre", "label_literal": "Rápida, con viajes o persecuciones", "ejes": { "ritmo": 76 }, "cats": { "escenario": ["carretera", "urbano"] }, "pesos": { "escenario": 1.3 } },
-        { "label": "Anclada en un lugar", "label_literal": "Quieta, en un solo lugar", "ejes": { "ritmo": 30, "escala": 22 }, "cats": { "escenario": ["interior_cerrado", "rural"] } },
-        { "label": "Deriva sin apuro", "label_literal": "Lenta y contemplativa", "ejes": { "ritmo": 18, "exigencia": 62 }, "cats": { "escenario": ["naturaleza_salvaje", "mar"] } }
+        {
+          "label": "Moverme todo el tiempo",
+          "label_literal": "Rápida, con viajes o persecuciones",
+          "ejes": {
+            "ritmo": 76
+          },
+          "cats": {
+            "escenario": [
+              "carretera",
+              "urbano"
+            ]
+          },
+          "pesos": {
+            "escenario": 1.3
+          }
+        },
+        {
+          "label": "Quedarme en un solo lugar",
+          "label_literal": "Quieta, en un solo lugar",
+          "ejes": {
+            "ritmo": 30,
+            "escala": 22
+          },
+          "cats": {
+            "escenario": [
+              "interior_cerrado",
+              "rural"
+            ]
+          }
+        },
+        {
+          "label": "Ir a la deriva, sin apuro",
+          "label_literal": "Lenta y contemplativa",
+          "ejes": {
+            "ritmo": 18,
+            "exigencia": 62
+          },
+          "cats": {
+            "escenario": [
+              "naturaleza_salvaje",
+              "mar"
+            ]
+          }
+        }
       ]
     },
-
     {
       "id": "como_llegaste",
       "familia": "animo",
       "texto": "¿Cómo llegaste hoy al sillón?",
       "texto_literal": "¿Qué tipo de película necesitás hoy?",
       "opciones": [
-        { "label": "Fundido. No me pidas nada", "label_literal": "Liviana, que no me exija nada", "ejes": { "exigencia": 15, "peso_emocional": 22, "tension": 25 } },
-        { "label": "Inquieto, quiero que me sacudan", "label_literal": "Intensa y tensa", "ejes": { "tension": 85, "ritmo": 75 } },
-        { "label": "Melancólico, y me gusta", "label_literal": "Melancólica y lenta", "ejes": { "peso_emocional": 78, "ritmo": 28 }, "cats": { "sabor_final": ["agridulce", "ambiguo"] } },
-        { "label": "Con ganas de reírme de algo", "label_literal": "Divertida", "ejes": { "humor": 88, "peso_emocional": 22 } }
+        {
+          "label": "Fundido. No me pidas nada",
+          "label_literal": "Liviana, que no me exija nada",
+          "ejes": {
+            "exigencia": 15,
+            "peso_emocional": 22,
+            "tension": 25
+          }
+        },
+        {
+          "label": "Inquieto, quiero que me sacudan",
+          "label_literal": "Intensa y tensa",
+          "ejes": {
+            "tension": 85,
+            "ritmo": 75
+          }
+        },
+        {
+          "label": "Melancólico, y me gusta",
+          "label_literal": "Melancólica y lenta",
+          "ejes": {
+            "peso_emocional": 78,
+            "ritmo": 28
+          },
+          "cats": {
+            "sabor_final": [
+              "agridulce",
+              "ambiguo"
+            ]
+          }
+        },
+        {
+          "label": "Con ganas de reírme de algo",
+          "label_literal": "Divertida",
+          "ejes": {
+            "humor": 88,
+            "peso_emocional": 22
+          }
+        }
       ]
     },
     {
@@ -107,10 +441,57 @@
       "texto": "¿Qué querés que te haga la película?",
       "texto_literal": "¿Qué efecto querés que te deje?",
       "opciones": [
-        { "label": "Que me abrace", "label_literal": "Que me reconforte", "ejes": { "peso_emocional": 55, "tension": 18, "luz": 68 }, "cats": { "sabor_final": ["luminoso", "catartico"] } },
-        { "label": "Que me incomode", "label_literal": "Que me perturbe", "ejes": { "tension": 82, "peso_emocional": 78 }, "cats": { "sabor_final": ["amargo", "ambiguo"] } },
-        { "label": "Que me distraiga y ya", "label_literal": "Que me entretenga sin más", "ejes": { "peso_emocional": 18, "exigencia": 20, "ritmo": 68 } },
-        { "label": "Que me deje pensando una semana", "label_literal": "Que me dé para pensar", "ejes": { "exigencia": 88, "peso_emocional": 82 }, "cats": { "sabor_final": ["ambiguo"] } }
+        {
+          "label": "Que me abrace",
+          "label_literal": "Que me reconforte",
+          "ejes": {
+            "peso_emocional": 55,
+            "tension": 18,
+            "luz": 68
+          },
+          "cats": {
+            "sabor_final": [
+              "luminoso",
+              "catartico"
+            ]
+          }
+        },
+        {
+          "label": "Que me incomode",
+          "label_literal": "Que me perturbe",
+          "ejes": {
+            "tension": 82,
+            "peso_emocional": 78
+          },
+          "cats": {
+            "sabor_final": [
+              "amargo",
+              "ambiguo"
+            ]
+          }
+        },
+        {
+          "label": "Que me distraiga y ya",
+          "label_literal": "Que me entretenga sin más",
+          "ejes": {
+            "peso_emocional": 18,
+            "exigencia": 20,
+            "ritmo": 68
+          }
+        },
+        {
+          "label": "Que me deje pensando una semana",
+          "label_literal": "Que me dé para pensar",
+          "ejes": {
+            "exigencia": 88,
+            "peso_emocional": 82
+          },
+          "cats": {
+            "sabor_final": [
+              "ambiguo"
+            ]
+          }
+        }
       ]
     },
     {
@@ -119,22 +500,98 @@
       "texto": "¿Cuánto dolor ajeno estás dispuesto a mirar?",
       "texto_literal": "¿Cuánta carga emocional tolerás hoy?",
       "opciones": [
-        { "label": "Nada. Hoy no", "label_literal": "Poca", "ejes": { "peso_emocional": 15, "violencia": 12, "tension": 20 } },
-        { "label": "Un poco, si vale la pena", "label_literal": "Media", "ejes": { "peso_emocional": 55, "violencia": 40 } },
-        { "label": "Todo. Vine para eso", "label_literal": "Mucha", "ejes": { "peso_emocional": 90, "violencia": 72 }, "cats": { "sabor_final": ["amargo", "catartico"] } }
+        {
+          "label": "Nada. Hoy no",
+          "label_literal": "Poca",
+          "ejes": {
+            "peso_emocional": 15,
+            "violencia": 12,
+            "tension": 20
+          }
+        },
+        {
+          "label": "Un poco, si vale la pena",
+          "label_literal": "Media",
+          "ejes": {
+            "peso_emocional": 55,
+            "violencia": 40
+          }
+        },
+        {
+          "label": "Todo. Vine para eso",
+          "label_literal": "Mucha",
+          "ejes": {
+            "peso_emocional": 90,
+            "violencia": 72
+          },
+          "cats": {
+            "sabor_final": [
+              "amargo",
+              "catartico"
+            ]
+          }
+        }
       ]
     },
-
     {
       "id": "hora_del_dia",
       "familia": "momento",
-      "texto": "¿A qué hora del día transcurre la película que tenés ganas de ver?",
+      "texto": "¿A qué hora del día tenés ganas de estar?",
       "texto_literal": "¿Qué luz y qué tono querés?",
       "opciones": [
-        { "label": "Mañana temprano, todo por delante", "label_literal": "Luminosa y optimista", "ejes": { "luz": 85, "tension": 25 }, "cats": { "sabor_final": ["luminoso"] } },
-        { "label": "Siesta larga de tarde", "label_literal": "Cálida y lenta", "ejes": { "luz": 70, "ritmo": 20 }, "cats": { "clima_visual": ["calido"] } },
-        { "label": "Esa hora rara antes de que oscurezca", "label_literal": "Melancólica, de atardecer", "ejes": { "luz": 48, "peso_emocional": 68 }, "cats": { "sabor_final": ["agridulce"] } },
-        { "label": "Tres de la mañana", "label_literal": "Oscura y nocturna", "ejes": { "luz": 8, "tension": 72 }, "cats": { "escenario": ["urbano", "interior_cerrado"] } }
+        {
+          "label": "Mañana temprano",
+          "label_literal": "Luminosa y optimista",
+          "ejes": {
+            "luz": 85,
+            "tension": 25
+          },
+          "cats": {
+            "sabor_final": [
+              "luminoso"
+            ]
+          }
+        },
+        {
+          "label": "Siesta larga de tarde",
+          "label_literal": "Cálida y lenta",
+          "ejes": {
+            "luz": 70,
+            "ritmo": 20
+          },
+          "cats": {
+            "clima_visual": [
+              "calido"
+            ]
+          }
+        },
+        {
+          "label": "Justo antes de que oscurezca",
+          "label_literal": "Melancólica, de atardecer",
+          "ejes": {
+            "luz": 48,
+            "peso_emocional": 68
+          },
+          "cats": {
+            "sabor_final": [
+              "agridulce"
+            ]
+          }
+        },
+        {
+          "label": "Tres de la mañana",
+          "label_literal": "Oscura y nocturna",
+          "ejes": {
+            "luz": 8,
+            "tension": 72
+          },
+          "cats": {
+            "escenario": [
+              "urbano",
+              "interior_cerrado"
+            ]
+          }
+        }
       ]
     },
     {
@@ -143,21 +600,79 @@
       "texto": "¿Cómo querés la luz?",
       "texto_literal": "¿Qué estética visual preferís?",
       "opciones": [
-        { "label": "Que entre por todos lados", "label_literal": "Luminosa, de colores vivos", "ejes": { "luz": 90 }, "cats": { "paleta": ["saturada", "pastel"] } },
-        { "label": "Que haya sombras donde esconderse", "label_literal": "Oscura, de sombras marcadas", "ejes": { "luz": 18 }, "cats": { "paleta": ["contrastada", "desaturada"] } },
-        { "label": "Blanco y negro, sin discusión", "label_literal": "En blanco y negro", "ejes": { "nostalgia": 82 }, "cats": { "paleta": ["blanco_y_negro"] }, "pesos": { "paleta": 2.2 } }
+        {
+          "label": "Que entre por todos lados",
+          "label_literal": "Luminosa, de colores vivos",
+          "ejes": {
+            "luz": 90
+          },
+          "cats": {
+            "paleta": [
+              "saturada",
+              "pastel"
+            ]
+          }
+        },
+        {
+          "label": "Que haya sombras donde esconderse",
+          "label_literal": "Oscura, de sombras marcadas",
+          "ejes": {
+            "luz": 18
+          },
+          "cats": {
+            "paleta": [
+              "contrastada",
+              "desaturada"
+            ]
+          }
+        },
+        {
+          "label": "Blanco y negro, sin discusión",
+          "label_literal": "En blanco y negro",
+          "ejes": {
+            "nostalgia": 82
+          },
+          "cats": {
+            "paleta": [
+              "blanco_y_negro"
+            ]
+          },
+          "pesos": {
+            "paleta": 2.2
+          }
+        }
       ]
     },
-
     {
       "id": "velocidad_habla",
       "familia": "habla",
       "texto": "¿Te bancás que hablen rápido?",
       "texto_literal": "¿Cuánto diálogo querés?",
       "opciones": [
-        { "label": "Que no paren nunca", "label_literal": "Mucho, muy hablada", "ejes": { "dialogo": 92, "ritmo": 72 } },
-        { "label": "Lo justo y necesario", "label_literal": "El justo", "ejes": { "dialogo": 50 } },
-        { "label": "Prefiero que casi no hablen", "label_literal": "Poco, más visual", "ejes": { "dialogo": 12, "ritmo": 25, "exigencia": 68 } }
+        {
+          "label": "Que no paren nunca",
+          "label_literal": "Mucho, muy hablada",
+          "ejes": {
+            "dialogo": 92,
+            "ritmo": 72
+          }
+        },
+        {
+          "label": "Lo justo y necesario",
+          "label_literal": "El justo",
+          "ejes": {
+            "dialogo": 50
+          }
+        },
+        {
+          "label": "Prefiero que casi no hablen",
+          "label_literal": "Poco, más visual",
+          "ejes": {
+            "dialogo": 12,
+            "ritmo": 25,
+            "exigencia": 68
+          }
+        }
       ]
     },
     {
@@ -166,82 +681,369 @@
       "texto": "¿Cómo te llevás hoy con los subtítulos?",
       "texto_literal": "¿Cuánto texto estás dispuesto a leer?",
       "opciones": [
-        { "label": "Los leo aunque no paren de hablar", "label_literal": "Todo el que haga falta", "ejes": { "exigencia": 72, "dialogo": 85 } },
-        { "label": "Sí, pero que no sea una catarata", "label_literal": "Un diálogo moderado", "ejes": { "exigencia": 52, "dialogo": 45 } },
-        { "label": "Hoy prefiero mirar más que leer", "label_literal": "Poco: prefiero lo visual", "ejes": { "dialogo": 10, "exigencia": 38, "ritmo": 62 } }
+        {
+          "label": "Los leo aunque no paren de hablar",
+          "label_literal": "Todo el que haga falta",
+          "ejes": {
+            "exigencia": 72,
+            "dialogo": 85
+          }
+        },
+        {
+          "label": "Sí, pero que no sea una catarata",
+          "label_literal": "Un diálogo moderado",
+          "ejes": {
+            "exigencia": 52,
+            "dialogo": 45
+          }
+        },
+        {
+          "label": "Hoy prefiero mirar más que leer",
+          "label_literal": "Poco: prefiero lo visual",
+          "ejes": {
+            "dialogo": 10,
+            "exigencia": 38,
+            "ritmo": 62
+          }
+        }
       ]
     },
     {
       "id": "silencio",
       "familia": "habla",
-      "texto": "En la mejor escena de la película, ¿qué pasa?",
+      "texto": "¿Qué querés que sea lo mejor de la película?",
       "texto_literal": "¿Cuál querés que sea el punto fuerte?",
       "opciones": [
-        { "label": "Alguien dice algo que no se olvida", "label_literal": "Los diálogos", "ejes": { "dialogo": 82 } },
-        { "label": "Nadie dice nada y se entiende todo", "label_literal": "Lo visual, sin palabras", "ejes": { "dialogo": 8, "exigencia": 72 } },
-        { "label": "Explota algo", "label_literal": "La acción", "ejes": { "ritmo": 90, "escala": 72, "violencia": 65 } },
-        { "label": "Suena una canción en el momento justo", "label_literal": "La música", "ejes": { "nostalgia": 68 }, "cats": { "musica": ["rock_pop", "jazz_blues"] }, "pesos": { "musica": 1.6 } }
+        {
+          "label": "Una frase que no se olvida",
+          "label_literal": "Los diálogos",
+          "ejes": {
+            "dialogo": 82
+          }
+        },
+        {
+          "label": "Una escena sin una sola palabra",
+          "label_literal": "Lo visual, sin palabras",
+          "ejes": {
+            "dialogo": 8,
+            "exigencia": 72
+          }
+        },
+        {
+          "label": "Algo que explota",
+          "label_literal": "La acción",
+          "ejes": {
+            "ritmo": 90,
+            "escala": 72,
+            "violencia": 65
+          }
+        },
+        {
+          "label": "Una canción en el momento justo",
+          "label_literal": "La música",
+          "ejes": {
+            "nostalgia": 68
+          },
+          "cats": {
+            "musica": [
+              "rock_pop",
+              "jazz_blues"
+            ]
+          },
+          "pesos": {
+            "musica": 1.6
+          }
+        }
       ]
     },
-
     {
       "id": "que_suena",
       "familia": "musica",
       "texto": "Cerrás los ojos. ¿Qué suena?",
       "texto_literal": "¿Qué tipo de banda sonora?",
       "opciones": [
-        { "label": "Una orquesta enorme", "label_literal": "Orquestal", "cats": { "musica": ["orquestal"] }, "ejes": { "escala": 78 }, "pesos": { "musica": 2 } },
-        { "label": "Sintetizadores", "label_literal": "Electrónica", "cats": { "musica": ["electronica"] }, "ejes": { "fantasia": 62 }, "pesos": { "musica": 2 } },
-        { "label": "Guitarras", "label_literal": "Rock o pop", "cats": { "musica": ["rock_pop"] }, "pesos": { "musica": 2 } },
-        { "label": "Casi nada, apenas el ambiente", "label_literal": "Casi sin música", "cats": { "musica": ["casi_sin_musica"] }, "ejes": { "ritmo": 22, "exigencia": 75 }, "pesos": { "musica": 2 } }
+        {
+          "label": "Una orquesta enorme",
+          "label_literal": "Orquestal",
+          "cats": {
+            "musica": [
+              "orquestal"
+            ]
+          },
+          "ejes": {
+            "escala": 78
+          },
+          "pesos": {
+            "musica": 2
+          }
+        },
+        {
+          "label": "Sintetizadores",
+          "label_literal": "Electrónica",
+          "cats": {
+            "musica": [
+              "electronica"
+            ]
+          },
+          "ejes": {
+            "fantasia": 62
+          },
+          "pesos": {
+            "musica": 2
+          }
+        },
+        {
+          "label": "Guitarras",
+          "label_literal": "Rock o pop",
+          "cats": {
+            "musica": [
+              "rock_pop"
+            ]
+          },
+          "pesos": {
+            "musica": 2
+          }
+        },
+        {
+          "label": "Casi nada, apenas el ambiente",
+          "label_literal": "Casi sin música",
+          "cats": {
+            "musica": [
+              "casi_sin_musica"
+            ]
+          },
+          "ejes": {
+            "ritmo": 22,
+            "exigencia": 75
+          },
+          "pesos": {
+            "musica": 2
+          }
+        }
       ]
     },
     {
       "id": "bar_musica",
       "familia": "musica",
-      "texto": "Entrás a un bar dentro de la película. ¿Qué está sonando?",
+      "texto": "Entrás a un bar. ¿Qué está sonando?",
       "texto_literal": "¿Qué género musical predomina?",
       "opciones": [
-        { "label": "Un saxo cansado", "label_literal": "Jazz o blues", "cats": { "musica": ["jazz_blues"] }, "ejes": { "luz": 25, "nostalgia": 68 }, "pesos": { "musica": 1.8 } },
-        { "label": "Algo folclórico que no reconozco", "label_literal": "Folclórica o tradicional", "cats": { "musica": ["folk_tradicional"] }, "ejes": { "nostalgia": 62 }, "pesos": { "musica": 1.8 } },
-        { "label": "Rap, fuerte", "label_literal": "Hip hop", "cats": { "musica": ["hiphop"] }, "ejes": { "ritmo": 72 }, "pesos": { "musica": 1.8 } },
-        { "label": "Nada, es un bar silencioso", "label_literal": "Ninguno: casi sin música", "cats": { "musica": ["casi_sin_musica"] }, "ejes": { "dialogo": 68 }, "pesos": { "musica": 1.8 } }
+        {
+          "label": "Un saxo cansado",
+          "label_literal": "Jazz o blues",
+          "cats": {
+            "musica": [
+              "jazz_blues"
+            ]
+          },
+          "ejes": {
+            "luz": 25,
+            "nostalgia": 68
+          },
+          "pesos": {
+            "musica": 1.8
+          }
+        },
+        {
+          "label": "Algo folclórico",
+          "label_literal": "Folclórica o tradicional",
+          "cats": {
+            "musica": [
+              "folk_tradicional"
+            ]
+          },
+          "ejes": {
+            "nostalgia": 62
+          },
+          "pesos": {
+            "musica": 1.8
+          }
+        },
+        {
+          "label": "Rap, fuerte",
+          "label_literal": "Hip hop",
+          "cats": {
+            "musica": [
+              "hiphop"
+            ]
+          },
+          "ejes": {
+            "ritmo": 72
+          },
+          "pesos": {
+            "musica": 1.8
+          }
+        },
+        {
+          "label": "Nada, es un bar silencioso",
+          "label_literal": "Ninguno: casi sin música",
+          "cats": {
+            "musica": [
+              "casi_sin_musica"
+            ]
+          },
+          "ejes": {
+            "dialogo": 68
+          },
+          "pesos": {
+            "musica": 1.8
+          }
+        }
       ]
     },
-
     {
       "id": "con_quien",
       "familia": "compania",
       "texto": "¿Con quién querés pasar las próximas dos horas?",
       "texto_literal": "¿Cuántos protagonistas querés?",
       "opciones": [
-        { "label": "Con alguien que está solo", "label_literal": "Uno solo", "cats": { "protagonista": ["solitario"] }, "ejes": { "escala": 25, "peso_emocional": 68 }, "pesos": { "protagonista": 1.8 } },
-        { "label": "Con una pareja rara", "label_literal": "Una pareja o un dúo", "cats": { "protagonista": ["duo"] }, "ejes": { "dialogo": 72 }, "pesos": { "protagonista": 1.8 } },
-        { "label": "Con una banda entera", "label_literal": "Un grupo", "cats": { "protagonista": ["grupo", "ensamble_coral"] }, "ejes": { "ritmo": 65 }, "pesos": { "protagonista": 1.8 } },
-        { "label": "Con alguien a quien no debería querer", "label_literal": "Un antihéroe", "cats": { "protagonista": ["antiheroe"], "sabor_final": ["ambiguo", "amargo"] }, "pesos": { "protagonista": 2 } }
+        {
+          "label": "Con alguien que está solo",
+          "label_literal": "Uno solo",
+          "cats": {
+            "protagonista": [
+              "solitario"
+            ]
+          },
+          "ejes": {
+            "escala": 25,
+            "peso_emocional": 68
+          },
+          "pesos": {
+            "protagonista": 1.8
+          }
+        },
+        {
+          "label": "Con una pareja rara",
+          "label_literal": "Una pareja o un dúo",
+          "cats": {
+            "protagonista": [
+              "duo"
+            ]
+          },
+          "ejes": {
+            "dialogo": 72
+          },
+          "pesos": {
+            "protagonista": 1.8
+          }
+        },
+        {
+          "label": "Con una banda entera",
+          "label_literal": "Un grupo",
+          "cats": {
+            "protagonista": [
+              "grupo",
+              "ensamble_coral"
+            ]
+          },
+          "ejes": {
+            "ritmo": 65
+          },
+          "pesos": {
+            "protagonista": 1.8
+          }
+        },
+        {
+          "label": "Con alguien a quien no debería querer",
+          "label_literal": "Un antihéroe",
+          "cats": {
+            "protagonista": [
+              "antiheroe"
+            ],
+            "sabor_final": [
+              "ambiguo",
+              "amargo"
+            ]
+          },
+          "pesos": {
+            "protagonista": 2
+          }
+        }
       ]
     },
     {
       "id": "familia_o_no",
       "familia": "compania",
-      "texto": "¿Cuánta gente querés que se cruce en pantalla?",
+      "texto": "¿Cuánta gente querés en pantalla?",
       "texto_literal": "¿Qué tipo de protagonismo?",
       "opciones": [
-        { "label": "Una sola persona y su cabeza", "label_literal": "Un personaje solo", "cats": { "protagonista": ["solitario"] }, "ejes": { "escala": 12, "exigencia": 70 } },
-        { "label": "Una familia, con todo lo que eso implica", "label_literal": "Una familia", "cats": { "protagonista": ["familia"] }, "ejes": { "peso_emocional": 68 }, "pesos": { "protagonista": 1.8 } },
-        { "label": "Un montón de historias cruzándose", "label_literal": "Muchas historias cruzadas", "cats": { "protagonista": ["ensamble_coral"] }, "ejes": { "escala": 72, "exigencia": 72 }, "pesos": { "protagonista": 1.8 } }
+        {
+          "label": "Una sola persona",
+          "label_literal": "Un personaje solo",
+          "cats": {
+            "protagonista": [
+              "solitario"
+            ]
+          },
+          "ejes": {
+            "escala": 12,
+            "exigencia": 70
+          }
+        },
+        {
+          "label": "Una familia",
+          "label_literal": "Una familia",
+          "cats": {
+            "protagonista": [
+              "familia"
+            ]
+          },
+          "ejes": {
+            "peso_emocional": 68
+          },
+          "pesos": {
+            "protagonista": 1.8
+          }
+        },
+        {
+          "label": "Un montón de historias cruzándose",
+          "label_literal": "Muchas historias cruzadas",
+          "cats": {
+            "protagonista": [
+              "ensamble_coral"
+            ]
+          },
+          "ejes": {
+            "escala": 72,
+            "exigencia": 72
+          },
+          "pesos": {
+            "protagonista": 1.8
+          }
+        }
       ]
     },
-
     {
       "id": "bateria",
       "familia": "bateria",
       "texto": "¿Cuánta batería mental te queda?",
       "texto_literal": "¿Cuánta atención le podés dedicar?",
       "opciones": [
-        { "label": "Cero. Que me lleve de la mano", "label_literal": "Poca: algo fácil de seguir", "ejes": { "exigencia": 10, "dialogo": 45, "ritmo": 62 } },
-        { "label": "La normal", "label_literal": "La normal", "ejes": { "exigencia": 50 } },
-        { "label": "Full. Traeme algo difícil", "label_literal": "Toda: algo complejo", "ejes": { "exigencia": 92, "ritmo": 32 } }
+        {
+          "label": "Cero. Que me lleve de la mano",
+          "label_literal": "Poca: algo fácil de seguir",
+          "ejes": {
+            "exigencia": 10,
+            "dialogo": 45,
+            "ritmo": 62
+          }
+        },
+        {
+          "label": "La normal",
+          "label_literal": "La normal",
+          "ejes": {
+            "exigencia": 50
+          }
+        },
+        {
+          "label": "Full. Traeme algo difícil",
+          "label_literal": "Toda: algo complejo",
+          "ejes": {
+            "exigencia": 92,
+            "ritmo": 32
+          }
+        }
       ]
     },
     {
@@ -250,9 +1052,30 @@
       "texto": "Seamos honestos: ¿vas a mirar el celular?",
       "texto_literal": "¿Vas a poder verla sin distraerte?",
       "opciones": [
-        { "label": "Seguro que sí", "label_literal": "No, la voy a ver a medias", "ejes": { "exigencia": 12, "ritmo": 70, "dialogo": 40 } },
-        { "label": "Voy a intentar que no", "label_literal": "Más o menos", "ejes": { "exigencia": 58 } },
-        { "label": "Lo dejo en otra habitación", "label_literal": "Sí, con toda la concentración", "ejes": { "exigencia": 90, "ritmo": 25 } }
+        {
+          "label": "Seguro que sí",
+          "label_literal": "No, la voy a ver a medias",
+          "ejes": {
+            "exigencia": 12,
+            "ritmo": 70,
+            "dialogo": 40
+          }
+        },
+        {
+          "label": "Voy a intentar que no",
+          "label_literal": "Más o menos",
+          "ejes": {
+            "exigencia": 58
+          }
+        },
+        {
+          "label": "Lo dejo en otra habitación",
+          "label_literal": "Sí, con toda la concentración",
+          "ejes": {
+            "exigencia": 90,
+            "ritmo": 25
+          }
+        }
       ]
     },
     {
@@ -261,22 +1084,98 @@
       "texto": "¿Querés que te lleve al trote o que te deje respirar?",
       "texto_literal": "¿Qué ritmo querés?",
       "opciones": [
-        { "label": "Al trote, sin frenar", "label_literal": "Rápido", "ejes": { "ritmo": 92, "tension": 75 } },
-        { "label": "Con altibajos", "label_literal": "Medio", "ejes": { "ritmo": 55 } },
-        { "label": "Que respire. Mucho", "label_literal": "Lento", "ejes": { "ritmo": 10, "exigencia": 78 } }
+        {
+          "label": "Al trote, sin frenar",
+          "label_literal": "Rápido",
+          "ejes": {
+            "ritmo": 92,
+            "tension": 75
+          }
+        },
+        {
+          "label": "Con altibajos",
+          "label_literal": "Medio",
+          "ejes": {
+            "ritmo": 55
+          }
+        },
+        {
+          "label": "Que respire. Mucho",
+          "label_literal": "Lento",
+          "ejes": {
+            "ritmo": 10,
+            "exigencia": 78
+          }
+        }
       ]
     },
-
     {
       "id": "como_terminar",
       "familia": "final",
       "texto": "Cuando se prende la luz del living, ¿cómo querés estar?",
       "texto_literal": "¿Qué tipo de final querés?",
       "opciones": [
-        { "label": "Contento, sin culpa", "label_literal": "Feliz", "cats": { "sabor_final": ["luminoso"] }, "ejes": { "peso_emocional": 32 }, "pesos": { "sabor_final": 2.2 } },
-        { "label": "Con un nudo lindo en la garganta", "label_literal": "Emotivo, agridulce", "cats": { "sabor_final": ["agridulce", "catartico"] }, "ejes": { "peso_emocional": 78 }, "pesos": { "sabor_final": 2.2 } },
-        { "label": "Roto, pero valió la pena", "label_literal": "Triste o duro", "cats": { "sabor_final": ["amargo"] }, "ejes": { "peso_emocional": 92 }, "pesos": { "sabor_final": 2.2 } },
-        { "label": "Discutiendo qué carajo pasó", "label_literal": "Abierto o ambiguo", "cats": { "sabor_final": ["ambiguo"] }, "ejes": { "exigencia": 88 }, "pesos": { "sabor_final": 2.2 } }
+        {
+          "label": "Contento, sin culpa",
+          "label_literal": "Feliz",
+          "cats": {
+            "sabor_final": [
+              "luminoso"
+            ]
+          },
+          "ejes": {
+            "peso_emocional": 32
+          },
+          "pesos": {
+            "sabor_final": 2.2
+          }
+        },
+        {
+          "label": "Con un nudo lindo en la garganta",
+          "label_literal": "Emotivo, agridulce",
+          "cats": {
+            "sabor_final": [
+              "agridulce",
+              "catartico"
+            ]
+          },
+          "ejes": {
+            "peso_emocional": 78
+          },
+          "pesos": {
+            "sabor_final": 2.2
+          }
+        },
+        {
+          "label": "Roto, pero valió la pena",
+          "label_literal": "Triste o duro",
+          "cats": {
+            "sabor_final": [
+              "amargo"
+            ]
+          },
+          "ejes": {
+            "peso_emocional": 92
+          },
+          "pesos": {
+            "sabor_final": 2.2
+          }
+        },
+        {
+          "label": "Discutiendo qué carajo pasó",
+          "label_literal": "Abierto o ambiguo",
+          "cats": {
+            "sabor_final": [
+              "ambiguo"
+            ]
+          },
+          "ejes": {
+            "exigencia": 88
+          },
+          "pesos": {
+            "sabor_final": 2.2
+          }
+        }
       ]
     },
     {
@@ -285,104 +1184,416 @@
       "texto": "¿Querés que al final las cosas cierren?",
       "texto_literal": "¿Querés que la historia cierre del todo?",
       "opciones": [
-        { "label": "Sí, que cierren bien", "label_literal": "Sí, con final feliz", "cats": { "sabor_final": ["luminoso", "catartico"] }, "pesos": { "sabor_final": 2 } },
-        { "label": "Que cierren, aunque duela", "label_literal": "Sí, aunque sea duro", "cats": { "sabor_final": ["amargo", "agridulce"] }, "pesos": { "sabor_final": 2 } },
-        { "label": "Que queden abiertas", "label_literal": "No, prefiero final abierto", "cats": { "sabor_final": ["ambiguo"] }, "ejes": { "exigencia": 82 }, "pesos": { "sabor_final": 2.4 } }
+        {
+          "label": "Sí, que cierren bien",
+          "label_literal": "Sí, con final feliz",
+          "cats": {
+            "sabor_final": [
+              "luminoso",
+              "catartico"
+            ]
+          },
+          "pesos": {
+            "sabor_final": 2
+          }
+        },
+        {
+          "label": "Que cierren, aunque duela",
+          "label_literal": "Sí, aunque sea duro",
+          "cats": {
+            "sabor_final": [
+              "amargo",
+              "agridulce"
+            ]
+          },
+          "pesos": {
+            "sabor_final": 2
+          }
+        },
+        {
+          "label": "Que queden abiertas",
+          "label_literal": "No, prefiero final abierto",
+          "cats": {
+            "sabor_final": [
+              "ambiguo"
+            ]
+          },
+          "ejes": {
+            "exigencia": 82
+          },
+          "pesos": {
+            "sabor_final": 2.4
+          }
+        }
       ]
     },
-
     {
       "id": "reglas_del_mundo",
       "familia": "escala",
-      "texto": "¿Las reglas del mundo son las de siempre?",
+      "texto": "¿Querés que pueda pasar de verdad?",
       "texto_literal": "¿Realista o fantástica?",
       "opciones": [
-        { "label": "Sí, esto podría pasar mañana", "label_literal": "Realista", "ejes": { "fantasia": 8 }, "pesos": { "fantasia": 1.8 } },
-        { "label": "Casi, pero algo está torcido", "label_literal": "Algo fantástica", "ejes": { "fantasia": 52 }, "pesos": { "fantasia": 1.5 } },
-        { "label": "No. Que inventen todo de nuevo", "label_literal": "Muy fantástica", "ejes": { "fantasia": 92 }, "pesos": { "fantasia": 1.8 } }
+        {
+          "label": "Sí, esto podría pasar mañana",
+          "label_literal": "Realista",
+          "ejes": {
+            "fantasia": 8
+          },
+          "pesos": {
+            "fantasia": 1.8
+          }
+        },
+        {
+          "label": "Casi, pero con algo torcido",
+          "label_literal": "Algo fantástica",
+          "ejes": {
+            "fantasia": 52
+          },
+          "pesos": {
+            "fantasia": 1.5
+          }
+        },
+        {
+          "label": "No, que inventen todo de nuevo",
+          "label_literal": "Muy fantástica",
+          "ejes": {
+            "fantasia": 92
+          },
+          "pesos": {
+            "fantasia": 1.8
+          }
+        }
       ]
     },
     {
       "id": "cuando_pasa",
       "familia": "escala",
-      "texto": "¿En qué momento de la historia querés estar parado?",
+      "texto": "¿En qué época te querés meter?",
       "texto_literal": "¿En qué época querés que transcurra?",
       "opciones": [
-        { "label": "Hace mucho, mucho tiempo", "label_literal": "Antigüedad o época medieval", "cats": { "epoca": ["pasado_remoto"] }, "ejes": { "nostalgia": 78 }, "pesos": { "epoca": 2 } },
-        { "label": "En algún punto del siglo pasado", "label_literal": "Siglo XX", "cats": { "epoca": ["siglo_xx"] }, "ejes": { "nostalgia": 72 }, "pesos": { "epoca": 2 } },
-        { "label": "Ahora mismo", "label_literal": "En el presente", "cats": { "epoca": ["presente"] }, "ejes": { "nostalgia": 15 }, "pesos": { "epoca": 2 } },
-        { "label": "En un futuro que da un poco de miedo", "label_literal": "En el futuro", "cats": { "epoca": ["futuro_cercano", "futuro_lejano"] }, "ejes": { "fantasia": 78 }, "pesos": { "epoca": 2 } }
+        {
+          "label": "Hace muchísimo tiempo",
+          "label_literal": "Antigüedad o época medieval",
+          "cats": {
+            "epoca": [
+              "pasado_remoto"
+            ]
+          },
+          "ejes": {
+            "nostalgia": 78
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        },
+        {
+          "label": "En el siglo pasado",
+          "label_literal": "Siglo XX",
+          "cats": {
+            "epoca": [
+              "siglo_xx"
+            ]
+          },
+          "ejes": {
+            "nostalgia": 72
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        },
+        {
+          "label": "Ahora mismo",
+          "label_literal": "En el presente",
+          "cats": {
+            "epoca": [
+              "presente"
+            ]
+          },
+          "ejes": {
+            "nostalgia": 15
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        },
+        {
+          "label": "En un futuro que da un poco de miedo",
+          "label_literal": "En el futuro",
+          "cats": {
+            "epoca": [
+              "futuro_cercano",
+              "futuro_lejano"
+            ]
+          },
+          "ejes": {
+            "fantasia": 78
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        }
       ]
     },
-
     {
       "id": "paleta_visual",
       "familia": "paleta",
-      "texto": "Si tuvieras que colgar un fotograma en la pared, ¿de qué color sería?",
+      "texto": "¿De qué color tenés ganas hoy?",
       "texto_literal": "¿Qué paleta de color preferís?",
       "opciones": [
-        { "label": "Colores que gritan", "label_literal": "Colores saturados", "cats": { "paleta": ["saturada"] }, "ejes": { "luz": 72 }, "pesos": { "paleta": 2 } },
-        { "label": "Todo lavado, casi gris", "label_literal": "Colores lavados o grises", "cats": { "paleta": ["desaturada"] }, "ejes": { "peso_emocional": 72 }, "pesos": { "paleta": 2 } },
-        { "label": "Negros profundos y una luz sola", "label_literal": "Alto contraste, mucha sombra", "cats": { "paleta": ["contrastada"] }, "ejes": { "luz": 22, "tension": 70 }, "pesos": { "paleta": 2 } },
-        { "label": "Tonos suaves, casi de torta", "label_literal": "Tonos pastel", "cats": { "paleta": ["pastel"] }, "ejes": { "humor": 62 }, "pesos": { "paleta": 2 } }
+        {
+          "label": "Colores que gritan",
+          "label_literal": "Colores saturados",
+          "cats": {
+            "paleta": [
+              "saturada"
+            ]
+          },
+          "ejes": {
+            "luz": 72
+          },
+          "pesos": {
+            "paleta": 2
+          }
+        },
+        {
+          "label": "Todo lavado, casi gris",
+          "label_literal": "Colores lavados o grises",
+          "cats": {
+            "paleta": [
+              "desaturada"
+            ]
+          },
+          "ejes": {
+            "peso_emocional": 72
+          },
+          "pesos": {
+            "paleta": 2
+          }
+        },
+        {
+          "label": "Negro con una luz sola",
+          "label_literal": "Alto contraste, mucha sombra",
+          "cats": {
+            "paleta": [
+              "contrastada"
+            ]
+          },
+          "ejes": {
+            "luz": 22,
+            "tension": 70
+          },
+          "pesos": {
+            "paleta": 2
+          }
+        },
+        {
+          "label": "Tonos suaves",
+          "label_literal": "Tonos pastel",
+          "cats": {
+            "paleta": [
+              "pastel"
+            ]
+          },
+          "ejes": {
+            "humor": 62
+          },
+          "pesos": {
+            "paleta": 2
+          }
+        }
       ]
     },
-
     {
       "id": "trama_secreto",
       "familia": "trama",
-      "texto": "Alguien tiene un secreto. ¿Qué preferís?",
+      "texto": "¿Querés estar adivinando todo el tiempo?",
       "texto_literal": "¿Qué tipo de tensión narrativa?",
       "opciones": [
-        { "label": "Que lo sepamos desde el principio y suframos", "label_literal": "Suspenso: sabemos algo que los personajes no", "ejes": { "tension": 88, "exigencia": 58 } },
-        { "label": "Que nos enteremos al final", "label_literal": "Misterio: se revela al final", "ejes": { "tension": 68, "exigencia": 78 }, "cats": { "sabor_final": ["ambiguo", "amargo"] } },
-        { "label": "Que no haya secretos, que haya gente", "label_literal": "Ninguna: drama de personajes", "ejes": { "tension": 22, "dialogo": 75, "peso_emocional": 68 } }
+        {
+          "label": "Quiero saber más que los personajes y sufrir",
+          "label_literal": "Suspenso: sabemos algo que los personajes no",
+          "ejes": {
+            "tension": 88,
+            "exigencia": 58
+          }
+        },
+        {
+          "label": "Quiero que me sorprendan al final",
+          "label_literal": "Misterio: se revela al final",
+          "ejes": {
+            "tension": 68,
+            "exigencia": 78
+          },
+          "cats": {
+            "sabor_final": [
+              "ambiguo",
+              "amargo"
+            ]
+          }
+        },
+        {
+          "label": "No, prefiero que no haya vueltas",
+          "label_literal": "Ninguna: drama de personajes",
+          "ejes": {
+            "tension": 22,
+            "dialogo": 75,
+            "peso_emocional": 68
+          }
+        }
       ]
     },
     {
       "id": "trama_perseguido",
       "familia": "trama",
-      "texto": "¿Alguien está corriendo?",
+      "texto": "¿Querés que alguien esté escapando de algo?",
       "texto_literal": "¿Qué tipo de conflicto querés?",
       "opciones": [
-        { "label": "Sí, y lo van a alcanzar", "label_literal": "Físico: persecución, acción", "ejes": { "ritmo": 85, "tension": 88, "violencia": 62 } },
-        { "label": "Sí, pero de sí mismo", "label_literal": "Interno: la lucha del personaje consigo mismo", "ejes": { "ritmo": 25, "peso_emocional": 82, "exigencia": 75 } },
-        { "label": "No, acá nadie corre", "label_literal": "Ninguno intenso: algo tranquilo", "ejes": { "ritmo": 18, "tension": 18 } }
+        {
+          "label": "Sí, y que lo persigan de verdad",
+          "label_literal": "Físico: persecución, acción",
+          "ejes": {
+            "ritmo": 85,
+            "tension": 88,
+            "violencia": 62
+          }
+        },
+        {
+          "label": "Sí, pero de sí mismo",
+          "label_literal": "Interno: la lucha del personaje consigo mismo",
+          "ejes": {
+            "ritmo": 25,
+            "peso_emocional": 82,
+            "exigencia": 75
+          }
+        },
+        {
+          "label": "No, acá nadie corre",
+          "label_literal": "Ninguno intenso: algo tranquilo",
+          "ejes": {
+            "ritmo": 18,
+            "tension": 18
+          }
+        }
       ]
     },
     {
       "id": "trama_algo_se_rompe",
       "familia": "trama",
-      "texto": "Algo se rompe en el minuto veinte. ¿Qué es?",
+      "texto": "Algo se rompe. ¿Qué preferís que sea?",
       "texto_literal": "¿Sobre qué querés que gire el conflicto?",
       "opciones": [
-        { "label": "Una pareja", "label_literal": "Una relación amorosa", "ejes": { "romance": 82, "peso_emocional": 75 }, "pesos": { "romance": 1.8 } },
-        { "label": "Un plan perfecto", "label_literal": "Un plan que sale mal", "ejes": { "ritmo": 78, "tension": 80 } },
-        { "label": "El mundo, literalmente", "label_literal": "Una catástrofe de gran escala", "ejes": { "escala": 92, "fantasia": 75 } },
-        { "label": "Una persona por dentro", "label_literal": "Una crisis personal", "ejes": { "peso_emocional": 92, "exigencia": 78, "escala": 20 } }
+        {
+          "label": "Una pareja",
+          "label_literal": "Una relación amorosa",
+          "ejes": {
+            "romance": 82,
+            "peso_emocional": 75
+          },
+          "pesos": {
+            "romance": 1.8
+          }
+        },
+        {
+          "label": "Un plan que iba perfecto",
+          "label_literal": "Un plan que sale mal",
+          "ejes": {
+            "ritmo": 78,
+            "tension": 80
+          }
+        },
+        {
+          "label": "El mundo entero",
+          "label_literal": "Una catástrofe de gran escala",
+          "ejes": {
+            "escala": 92,
+            "fantasia": 75
+          }
+        },
+        {
+          "label": "Alguien por dentro",
+          "label_literal": "Una crisis personal",
+          "ejes": {
+            "peso_emocional": 92,
+            "exigencia": 78,
+            "escala": 20
+          }
+        }
       ]
     },
     {
       "id": "trama_regreso",
       "familia": "trama",
-      "texto": "¿Alguien vuelve a un lugar del que se había ido?",
+      "texto": "¿Querés algo que hable del pasado?",
       "texto_literal": "¿Querés una historia sobre el pasado y la memoria?",
       "opciones": [
-        { "label": "Sí, y nada es como lo dejó", "label_literal": "Sí, nostálgica", "ejes": { "nostalgia": 85, "peso_emocional": 72 }, "cats": { "sabor_final": ["agridulce"] } },
-        { "label": "No, acá todos se están yendo", "label_literal": "No, sobre irse y empezar de nuevo", "ejes": { "nostalgia": 25 }, "cats": { "escenario": ["carretera"] } },
-        { "label": "Ni idea, sorprendeme", "label_literal": "Me da igual", "ejes": {} }
+        {
+          "label": "Sí, de volver a un lugar",
+          "label_literal": "Sí, nostálgica",
+          "ejes": {
+            "nostalgia": 85,
+            "peso_emocional": 72
+          },
+          "cats": {
+            "sabor_final": [
+              "agridulce"
+            ]
+          }
+        },
+        {
+          "label": "No, de irse y empezar de nuevo",
+          "label_literal": "No, sobre irse y empezar de nuevo",
+          "ejes": {
+            "nostalgia": 25
+          },
+          "cats": {
+            "escenario": [
+              "carretera"
+            ]
+          }
+        },
+        {
+          "label": "Ni idea, sorprendeme",
+          "label_literal": "Me da igual",
+          "ejes": {}
+        }
       ]
     },
-
     {
       "id": "amor",
       "familia": "romance",
       "texto": "¿Cuánto lugar querés que ocupe el amor?",
       "texto_literal": "¿Cuánto romance querés?",
       "opciones": [
-        { "label": "Todo. Que sea de eso", "label_literal": "Que sea el eje de la película", "ejes": { "romance": 92 }, "pesos": { "romance": 2.2 } },
-        { "label": "Que esté, pero de costado", "label_literal": "Secundario", "ejes": { "romance": 50 }, "pesos": { "romance": 1.5 } },
-        { "label": "Nada. Hoy no", "label_literal": "Nada", "ejes": { "romance": 8 }, "pesos": { "romance": 2 } }
+        {
+          "label": "Todo. Que sea de eso",
+          "label_literal": "Que sea el eje de la película",
+          "ejes": {
+            "romance": 92
+          },
+          "pesos": {
+            "romance": 2.2
+          }
+        },
+        {
+          "label": "Que esté, pero de costado",
+          "label_literal": "Secundario",
+          "ejes": {
+            "romance": 50
+          },
+          "pesos": {
+            "romance": 1.5
+          }
+        },
+        {
+          "label": "Nada. Hoy no",
+          "label_literal": "Nada",
+          "ejes": {
+            "romance": 8
+          },
+          "pesos": {
+            "romance": 2
+          }
+        }
       ]
     },
     {
@@ -391,9 +1602,37 @@
       "texto": "¿Cuánta sangre estás dispuesto a ver?",
       "texto_literal": "¿Cuánta violencia aceptás?",
       "opciones": [
-        { "label": "Ninguna, gracias", "label_literal": "Nada", "ejes": { "violencia": 8 }, "pesos": { "violencia": 2 } },
-        { "label": "La que haga falta para la historia", "label_literal": "La necesaria para la historia", "ejes": { "violencia": 52 }, "pesos": { "violencia": 1.4 } },
-        { "label": "Toda", "label_literal": "Mucha, explícita", "ejes": { "violencia": 92, "tension": 78 }, "pesos": { "violencia": 2 } }
+        {
+          "label": "Ninguna, gracias",
+          "label_literal": "Nada",
+          "ejes": {
+            "violencia": 8
+          },
+          "pesos": {
+            "violencia": 2
+          }
+        },
+        {
+          "label": "La que haga falta para la historia",
+          "label_literal": "La necesaria para la historia",
+          "ejes": {
+            "violencia": 52
+          },
+          "pesos": {
+            "violencia": 1.4
+          }
+        },
+        {
+          "label": "Toda",
+          "label_literal": "Mucha, explícita",
+          "ejes": {
+            "violencia": 92,
+            "tension": 78
+          },
+          "pesos": {
+            "violencia": 2
+          }
+        }
       ]
     },
     {
@@ -402,9 +1641,37 @@
       "texto": "¿Querés que se note que la película es de otra época?",
       "texto_literal": "¿Preferís cine de otra época o algo actual?",
       "opciones": [
-        { "label": "Sí, que huela a otro tiempo", "label_literal": "Que se sienta antigua", "ejes": { "nostalgia": 88 }, "pesos": { "nostalgia": 2 } },
-        { "label": "Que se sienta de ahora", "label_literal": "Que se sienta actual", "ejes": { "nostalgia": 12 }, "pesos": { "nostalgia": 2 } },
-        { "label": "Vieja, pero que no lo parezca", "label_literal": "Antigua pero de aire moderno", "ejes": { "nostalgia": 52, "exigencia": 72 }, "pesos": { "nostalgia": 1.5 } }
+        {
+          "label": "Sí, que huela a otro tiempo",
+          "label_literal": "Que se sienta antigua",
+          "ejes": {
+            "nostalgia": 88
+          },
+          "pesos": {
+            "nostalgia": 2
+          }
+        },
+        {
+          "label": "Que se sienta de ahora",
+          "label_literal": "Que se sienta actual",
+          "ejes": {
+            "nostalgia": 12
+          },
+          "pesos": {
+            "nostalgia": 2
+          }
+        },
+        {
+          "label": "Vieja, pero que no lo parezca",
+          "label_literal": "Antigua pero de aire moderno",
+          "ejes": {
+            "nostalgia": 52,
+            "exigencia": 72
+          },
+          "pesos": {
+            "nostalgia": 1.5
+          }
+        }
       ]
     },
     {
@@ -413,20 +1680,83 @@
       "texto": "¿Cuántas veces te querés reír?",
       "texto_literal": "¿Cuánta comedia querés?",
       "opciones": [
-        { "label": "Todo el tiempo", "label_literal": "Mucha: que sea una comedia", "ejes": { "humor": 92, "peso_emocional": 25 }, "pesos": { "humor": 2 } },
-        { "label": "Alguna vez, entre medio", "label_literal": "Algo, de a ratos", "ejes": { "humor": 55 }, "pesos": { "humor": 1.4 } },
-        { "label": "Ninguna. Vengo en serio", "label_literal": "Nada: algo serio", "ejes": { "humor": 8, "peso_emocional": 78 }, "pesos": { "humor": 2 } }
+        {
+          "label": "Todo el tiempo",
+          "label_literal": "Mucha: que sea una comedia",
+          "ejes": {
+            "humor": 92,
+            "peso_emocional": 25
+          },
+          "pesos": {
+            "humor": 2
+          }
+        },
+        {
+          "label": "Alguna vez, entre medio",
+          "label_literal": "Algo, de a ratos",
+          "ejes": {
+            "humor": 55
+          },
+          "pesos": {
+            "humor": 1.4
+          }
+        },
+        {
+          "label": "Ninguna. Vengo en serio",
+          "label_literal": "Nada: algo serio",
+          "ejes": {
+            "humor": 8,
+            "peso_emocional": 78
+          },
+          "pesos": {
+            "humor": 2
+          }
+        }
       ]
     },
     {
       "id": "tipo_de_risa",
       "familia": "humor",
-      "texto": "Si te reís, ¿de qué tipo de risa hablamos?",
+      "texto": "Si te reís, ¿cómo es esa risa?",
       "texto_literal": "¿Qué tipo de humor?",
       "opciones": [
-        { "label": "Carcajada, sin culpa", "label_literal": "Comedia directa y liviana", "ejes": { "humor": 90, "luz": 72, "exigencia": 25 } },
-        { "label": "Esa risa incómoda", "label_literal": "Humor negro o incómodo", "ejes": { "humor": 65, "tension": 68, "exigencia": 72 }, "cats": { "sabor_final": ["amargo", "ambiguo"] } },
-        { "label": "Una sonrisa apenas", "label_literal": "Sutil, melancólico", "ejes": { "humor": 40, "peso_emocional": 68 }, "cats": { "sabor_final": ["agridulce"] } }
+        {
+          "label": "Carcajada, sin culpa",
+          "label_literal": "Comedia directa y liviana",
+          "ejes": {
+            "humor": 90,
+            "luz": 72,
+            "exigencia": 25
+          }
+        },
+        {
+          "label": "Esa risa incómoda",
+          "label_literal": "Humor negro o incómodo",
+          "ejes": {
+            "humor": 65,
+            "tension": 68,
+            "exigencia": 72
+          },
+          "cats": {
+            "sabor_final": [
+              "amargo",
+              "ambiguo"
+            ]
+          }
+        },
+        {
+          "label": "Una sonrisa apenas",
+          "label_literal": "Sutil, melancólico",
+          "ejes": {
+            "humor": 40,
+            "peso_emocional": 68
+          },
+          "cats": {
+            "sabor_final": [
+              "agridulce"
+            ]
+          }
+        }
       ]
     },
     {
@@ -435,45 +1765,200 @@
       "texto": "¿Aguantás que la película no tenga ningún sentido?",
       "texto_literal": "¿Qué clase de humor: absurdo o con lógica?",
       "opciones": [
-        { "label": "Sí, cuanto más rara mejor", "label_literal": "Absurdo, delirante", "ejes": { "humor": 78, "fantasia": 88, "exigencia": 72 } },
-        { "label": "Prefiero que las cosas tengan lógica", "label_literal": "Con lógica, situacional", "ejes": { "humor": 68, "fantasia": 15 } },
-        { "label": "No quiero chistes hoy", "label_literal": "Ninguno: sin humor", "ejes": { "humor": 6, "peso_emocional": 75 } }
+        {
+          "label": "Sí, cuanto más rara mejor",
+          "label_literal": "Absurdo, delirante",
+          "ejes": {
+            "humor": 78,
+            "fantasia": 88,
+            "exigencia": 72
+          }
+        },
+        {
+          "label": "Prefiero que las cosas tengan lógica",
+          "label_literal": "Con lógica, situacional",
+          "ejes": {
+            "humor": 68,
+            "fantasia": 15
+          }
+        },
+        {
+          "label": "No quiero chistes hoy",
+          "label_literal": "Ninguno: sin humor",
+          "ejes": {
+            "humor": 6,
+            "peso_emocional": 75
+          }
+        }
       ]
     },
-
     {
       "id": "estacion",
       "familia": "clima",
-      "texto": "¿En qué estación del año te gustaría que pase?",
+      "texto": "¿En qué estación del año te querés meter?",
       "texto_literal": "¿Qué estación del año querés?",
       "opciones": [
-        { "label": "Verano pleno", "label_literal": "Verano", "ejes": { "luz": 85, "ritmo": 62 }, "cats": { "clima_visual": ["calido"] }, "pesos": { "clima_visual": 1.5 } },
-        { "label": "Otoño, cuando todo se cae", "label_literal": "Otoño", "ejes": { "luz": 50, "nostalgia": 72, "peso_emocional": 70 }, "cats": { "paleta": ["desaturada"] } },
-        { "label": "Invierno crudo", "label_literal": "Invierno", "ejes": { "luz": 32, "tension": 62 }, "cats": { "clima_visual": ["frio"] }, "pesos": { "clima_visual": 1.5 } }
+        {
+          "label": "Verano pleno",
+          "label_literal": "Verano",
+          "ejes": {
+            "luz": 85,
+            "ritmo": 62
+          },
+          "cats": {
+            "clima_visual": [
+              "calido"
+            ]
+          },
+          "pesos": {
+            "clima_visual": 1.5
+          }
+        },
+        {
+          "label": "Otoño, cuando todo se cae",
+          "label_literal": "Otoño",
+          "ejes": {
+            "luz": 50,
+            "nostalgia": 72,
+            "peso_emocional": 70
+          },
+          "cats": {
+            "paleta": [
+              "desaturada"
+            ]
+          }
+        },
+        {
+          "label": "Invierno crudo",
+          "label_literal": "Invierno",
+          "ejes": {
+            "luz": 32,
+            "tension": 62
+          },
+          "cats": {
+            "clima_visual": [
+              "frio"
+            ]
+          },
+          "pesos": {
+            "clima_visual": 1.5
+          }
+        }
       ]
     },
     {
       "id": "arriba_abajo",
       "familia": "geografia",
-      "texto": "¿La película mira para arriba o para abajo?",
+      "texto": "¿Querés aire o querés encierro?",
       "texto_literal": "¿Espacios abiertos o cerrados?",
       "opciones": [
-        { "label": "Para arriba: cielo, horizonte", "label_literal": "Abiertos: paisaje y horizonte", "ejes": { "escala": 78 }, "cats": { "escenario": ["naturaleza_salvaje", "mar", "desierto"] }, "pesos": { "escenario": 1.5 } },
-        { "label": "Para abajo: sótanos, encierro", "label_literal": "Cerrados: interiores, encierro", "ejes": { "luz": 20, "tension": 78, "escala": 18 }, "cats": { "escenario": ["interior_cerrado"] }, "pesos": { "escenario": 1.5 } },
-        { "label": "A la altura de la gente", "label_literal": "A escala humana: calles y casas", "ejes": { "escala": 30 }, "cats": { "escenario": ["urbano", "suburbano"] } }
+        {
+          "label": "Aire: cielo, horizonte",
+          "label_literal": "Abiertos: paisaje y horizonte",
+          "ejes": {
+            "escala": 78
+          },
+          "cats": {
+            "escenario": [
+              "naturaleza_salvaje",
+              "mar",
+              "desierto"
+            ]
+          },
+          "pesos": {
+            "escenario": 1.5
+          }
+        },
+        {
+          "label": "Encierro: las paredes cerca",
+          "label_literal": "Cerrados: interiores, encierro",
+          "ejes": {
+            "luz": 20,
+            "tension": 78,
+            "escala": 18
+          },
+          "cats": {
+            "escenario": [
+              "interior_cerrado"
+            ]
+          },
+          "pesos": {
+            "escenario": 1.5
+          }
+        },
+        {
+          "label": "Ni una cosa ni la otra: calle y gente",
+          "label_literal": "A escala humana: calles y casas",
+          "ejes": {
+            "escala": 30
+          },
+          "cats": {
+            "escenario": [
+              "urbano",
+              "suburbano"
+            ]
+          }
+        }
       ]
     },
-
     {
       "id": "necesito",
       "familia": "animo",
       "texto": "Hoy necesito que alguien me diga que…",
       "texto_literal": "¿Qué te vendría bien que te dejara la película?",
       "opciones": [
-        { "label": "…todo puede salir bien", "label_literal": "Esperanza", "ejes": { "luz": 78, "peso_emocional": 42 }, "cats": { "sabor_final": ["luminoso", "catartico"] } },
-        { "label": "…no soy el único", "label_literal": "Compañía: que otros pasan lo mismo", "ejes": { "peso_emocional": 72, "dialogo": 70 }, "cats": { "protagonista": ["duo", "grupo", "familia"] } },
-        { "label": "…el mundo es más raro de lo que creo", "label_literal": "Asombro", "ejes": { "fantasia": 88, "exigencia": 72 } },
-        { "label": "…no hace falta que todo tenga sentido", "label_literal": "Ambigüedad: que no cierre todo", "ejes": { "exigencia": 88 }, "cats": { "sabor_final": ["ambiguo"] }, "pesos": { "sabor_final": 1.8 } }
+        {
+          "label": "…todo puede salir bien",
+          "label_literal": "Esperanza",
+          "ejes": {
+            "luz": 78,
+            "peso_emocional": 42
+          },
+          "cats": {
+            "sabor_final": [
+              "luminoso",
+              "catartico"
+            ]
+          }
+        },
+        {
+          "label": "…no soy el único",
+          "label_literal": "Compañía: que otros pasan lo mismo",
+          "ejes": {
+            "peso_emocional": 72,
+            "dialogo": 70
+          },
+          "cats": {
+            "protagonista": [
+              "duo",
+              "grupo",
+              "familia"
+            ]
+          }
+        },
+        {
+          "label": "…el mundo es más raro de lo que creo",
+          "label_literal": "Asombro",
+          "ejes": {
+            "fantasia": 88,
+            "exigencia": 72
+          }
+        },
+        {
+          "label": "…no hace falta que todo tenga sentido",
+          "label_literal": "Ambigüedad: que no cierre todo",
+          "ejes": {
+            "exigencia": 88
+          },
+          "cats": {
+            "sabor_final": [
+              "ambiguo"
+            ]
+          },
+          "pesos": {
+            "sabor_final": 1.8
+          }
+        }
       ]
     },
     {
@@ -482,167 +1967,701 @@
       "texto": "¿Venís con bronca?",
       "texto_literal": "¿Buscás descarga o calma?",
       "opciones": [
-        { "label": "Sí, quiero que alguien rompa todo", "label_literal": "Descarga: algo violento y acelerado", "ejes": { "violencia": 82, "ritmo": 85, "tension": 80 } },
-        { "label": "Sí, pero quiero que se me pase", "label_literal": "Calma: algo lento y luminoso", "ejes": { "ritmo": 15, "tension": 12, "luz": 70 } },
-        { "label": "No, vengo tranquilo", "label_literal": "Ninguna: algo equilibrado", "ejes": { "tension": 48, "ritmo": 50 } }
+        {
+          "label": "Sí, quiero que alguien rompa todo",
+          "label_literal": "Descarga: algo violento y acelerado",
+          "ejes": {
+            "violencia": 82,
+            "ritmo": 85,
+            "tension": 80
+          }
+        },
+        {
+          "label": "Sí, pero quiero que se me pase",
+          "label_literal": "Calma: algo lento y luminoso",
+          "ejes": {
+            "ritmo": 15,
+            "tension": 12,
+            "luz": 70
+          }
+        },
+        {
+          "label": "No, vengo tranquilo",
+          "label_literal": "Ninguna: algo equilibrado",
+          "ejes": {
+            "tension": 48,
+            "ritmo": 50
+          }
+        }
       ]
     },
-
     {
       "id": "duracion_sentida",
       "familia": "momento",
       "texto": "¿Querés que se te pase volando o que dure?",
       "texto_literal": "¿Ritmo acelerado o pausado?",
       "opciones": [
-        { "label": "Que vuele", "label_literal": "Acelerado", "ejes": { "ritmo": 90, "exigencia": 25 } },
-        { "label": "Que tenga sus dos velocidades", "label_literal": "Con altibajos", "ejes": { "ritmo": 52 } },
-        { "label": "Que se estire, que respire", "label_literal": "Pausado", "ejes": { "ritmo": 10, "exigencia": 80, "escala": 25 } }
+        {
+          "label": "Que vuele",
+          "label_literal": "Acelerado",
+          "ejes": {
+            "ritmo": 90,
+            "exigencia": 25
+          }
+        },
+        {
+          "label": "Que tenga sus dos velocidades",
+          "label_literal": "Con altibajos",
+          "ejes": {
+            "ritmo": 52
+          }
+        },
+        {
+          "label": "Que se estire, que respire",
+          "label_literal": "Pausado",
+          "ejes": {
+            "ritmo": 10,
+            "exigencia": 80,
+            "escala": 25
+          }
+        }
       ]
     },
-
     {
       "id": "narrador",
       "familia": "habla",
-      "texto": "¿Querés que alguien te cuente la historia o verla pasar?",
+      "texto": "¿Querés que te cuenten la historia o verla pasar?",
       "texto_literal": "¿Con narración o solo lo que se ve?",
       "opciones": [
-        { "label": "Que me la cuenten", "label_literal": "Narrada, con voz que guía", "ejes": { "dialogo": 80, "nostalgia": 68, "exigencia": 58 } },
-        { "label": "Que la vea pasar", "label_literal": "Sin narración, solo la acción", "ejes": { "dialogo": 25, "ritmo": 58 } },
-        { "label": "Que me la escondan un poco", "label_literal": "Elíptica: que haya que reconstruirla", "ejes": { "exigencia": 90, "tension": 70, "dialogo": 35 }, "cats": { "sabor_final": ["ambiguo"] } }
+        {
+          "label": "Que me la cuenten",
+          "label_literal": "Narrada, con voz que guía",
+          "ejes": {
+            "dialogo": 80,
+            "nostalgia": 68,
+            "exigencia": 58
+          }
+        },
+        {
+          "label": "Que la vea pasar",
+          "label_literal": "Sin narración, solo la acción",
+          "ejes": {
+            "dialogo": 25,
+            "ritmo": 58
+          }
+        },
+        {
+          "label": "Que me la escondan un poco",
+          "label_literal": "Elíptica: que haya que reconstruirla",
+          "ejes": {
+            "exigencia": 90,
+            "tension": 70,
+            "dialogo": 35
+          },
+          "cats": {
+            "sabor_final": [
+              "ambiguo"
+            ]
+          }
+        }
       ]
     },
-
     {
       "id": "volumen",
       "familia": "musica",
-      "texto": "¿Qué tan fuerte querés que suene?",
+      "texto": "¿Querés que la música se haga notar?",
       "texto_literal": "¿Cuánto peso querés que tenga el sonido?",
       "opciones": [
-        { "label": "A todo volumen", "label_literal": "Mucho: música protagonista", "cats": { "musica": ["rock_pop", "electronica"] }, "ejes": { "ritmo": 82 }, "pesos": { "musica": 1.8 } },
-        { "label": "Presente, pero de fondo", "label_literal": "Medio: banda sonora clásica", "cats": { "musica": ["orquestal", "jazz_blues"] }, "ejes": { "escala": 62 }, "pesos": { "musica": 1.6 } },
-        { "label": "Casi silencio", "label_literal": "Poco: casi sin música", "cats": { "musica": ["casi_sin_musica"] }, "ejes": { "ritmo": 20, "exigencia": 80 }, "pesos": { "musica": 2 } }
+        {
+          "label": "Sí, a todo volumen",
+          "label_literal": "Mucho: música protagonista",
+          "cats": {
+            "musica": [
+              "rock_pop",
+              "electronica"
+            ]
+          },
+          "ejes": {
+            "ritmo": 82
+          },
+          "pesos": {
+            "musica": 1.8
+          }
+        },
+        {
+          "label": "Que esté, pero de fondo",
+          "label_literal": "Medio: banda sonora clásica",
+          "cats": {
+            "musica": [
+              "orquestal",
+              "jazz_blues"
+            ]
+          },
+          "ejes": {
+            "escala": 62
+          },
+          "pesos": {
+            "musica": 1.6
+          }
+        },
+        {
+          "label": "Casi nada, apenas el ambiente",
+          "label_literal": "Poco: casi sin música",
+          "cats": {
+            "musica": [
+              "casi_sin_musica"
+            ]
+          },
+          "ejes": {
+            "ritmo": 20,
+            "exigencia": 80
+          },
+          "pesos": {
+            "musica": 2
+          }
+        }
       ]
     },
-
     {
       "id": "quien_manda",
       "familia": "compania",
-      "texto": "¿Quién lleva la película?",
+      "texto": "¿Quién querés que sea el protagonista?",
       "texto_literal": "¿Qué clase de protagonista?",
       "opciones": [
-        { "label": "Alguien común en una situación rarísima", "label_literal": "Una persona común en algo extraordinario", "ejes": { "fantasia": 70, "exigencia": 45, "escala": 55 } },
-        { "label": "Alguien excepcional", "label_literal": "Un héroe o una figura excepcional", "ejes": { "escala": 75, "ritmo": 72 } },
-        { "label": "Alguien que se está rompiendo", "label_literal": "Un personaje en crisis", "ejes": { "peso_emocional": 90, "exigencia": 80 }, "cats": { "protagonista": ["solitario"] } }
+        {
+          "label": "Alguien común metido en un lío enorme",
+          "label_literal": "Una persona común en algo extraordinario",
+          "ejes": {
+            "fantasia": 70,
+            "exigencia": 45,
+            "escala": 55
+          }
+        },
+        {
+          "label": "Alguien excepcional",
+          "label_literal": "Un héroe o una figura excepcional",
+          "ejes": {
+            "escala": 75,
+            "ritmo": 72
+          }
+        },
+        {
+          "label": "Alguien que se está rompiendo",
+          "label_literal": "Un personaje en crisis",
+          "ejes": {
+            "peso_emocional": 90,
+            "exigencia": 80
+          },
+          "cats": {
+            "protagonista": [
+              "solitario"
+            ]
+          }
+        }
       ]
     },
-
     {
       "id": "pausas",
       "familia": "bateria",
       "texto": "¿La vas a ver de una?",
       "texto_literal": "¿Vas a poder verla sin cortarla?",
       "opciones": [
-        { "label": "De una, sin frenar", "label_literal": "Sí, de corrido", "ejes": { "exigencia": 85, "tension": 70 } },
-        { "label": "Capaz la corto a la mitad", "label_literal": "No, con pausas", "ejes": { "exigencia": 25, "ritmo": 62 } },
-        { "label": "Como venga, que sea llevadera", "label_literal": "No sé: algo llevadero", "ejes": { "exigencia": 42, "humor": 62, "peso_emocional": 30 } }
+        {
+          "label": "De una, sin frenar",
+          "label_literal": "Sí, de corrido",
+          "ejes": {
+            "exigencia": 85,
+            "tension": 70
+          }
+        },
+        {
+          "label": "Capaz la corto a la mitad",
+          "label_literal": "No, con pausas",
+          "ejes": {
+            "exigencia": 25,
+            "ritmo": 62
+          }
+        },
+        {
+          "label": "Como venga, que sea llevadera",
+          "label_literal": "No sé: algo llevadero",
+          "ejes": {
+            "exigencia": 42,
+            "humor": 62,
+            "peso_emocional": 30
+          }
+        }
       ]
     },
-
     {
       "id": "ultima_imagen",
       "familia": "final",
-      "texto": "¿Cómo querés que sea la última imagen?",
+      "texto": "¿Con qué imagen querés quedarte?",
       "texto_literal": "¿Cómo querés que cierre?",
       "opciones": [
-        { "label": "Alguien sonriendo", "label_literal": "En alto, con alivio", "ejes": { "luz": 80 }, "cats": { "sabor_final": ["luminoso"] }, "pesos": { "sabor_final": 2 } },
-        { "label": "Alguien mirando a cámara", "label_literal": "Con una pregunta abierta", "ejes": { "exigencia": 85 }, "cats": { "sabor_final": ["ambiguo"] }, "pesos": { "sabor_final": 2 } },
-        { "label": "Un lugar vacío", "label_literal": "Con melancolía o pérdida", "ejes": { "peso_emocional": 85, "ritmo": 22 }, "cats": { "sabor_final": ["agridulce", "amargo"] }, "pesos": { "sabor_final": 2 } },
-        { "label": "Algo que explota", "label_literal": "Con un clímax de acción", "ejes": { "ritmo": 88, "escala": 80, "violencia": 70 } }
+        {
+          "label": "Alguien sonriendo",
+          "label_literal": "En alto, con alivio",
+          "ejes": {
+            "luz": 80
+          },
+          "cats": {
+            "sabor_final": [
+              "luminoso"
+            ]
+          },
+          "pesos": {
+            "sabor_final": 2
+          }
+        },
+        {
+          "label": "Alguien mirándote a los ojos",
+          "label_literal": "Con una pregunta abierta",
+          "ejes": {
+            "exigencia": 85
+          },
+          "cats": {
+            "sabor_final": [
+              "ambiguo"
+            ]
+          },
+          "pesos": {
+            "sabor_final": 2
+          }
+        },
+        {
+          "label": "Un lugar vacío",
+          "label_literal": "Con melancolía o pérdida",
+          "ejes": {
+            "peso_emocional": 85,
+            "ritmo": 22
+          },
+          "cats": {
+            "sabor_final": [
+              "agridulce",
+              "amargo"
+            ]
+          },
+          "pesos": {
+            "sabor_final": 2
+          }
+        },
+        {
+          "label": "Algo que explota",
+          "label_literal": "Con un clímax de acción",
+          "ejes": {
+            "ritmo": 88,
+            "escala": 80,
+            "violencia": 70
+          }
+        }
       ]
     },
-
     {
       "id": "tiempo_narrativo",
       "familia": "escala",
-      "texto": "¿Cuánto tiempo abarca la historia?",
+      "texto": "¿Cuánto tiempo querés que pase adentro de la película?",
       "texto_literal": "¿La historia dura horas o décadas?",
       "opciones": [
-        { "label": "Un día, o menos", "label_literal": "Horas o un día", "ejes": { "escala": 20, "tension": 75, "ritmo": 72 } },
-        { "label": "Unos meses", "label_literal": "Semanas o meses", "ejes": { "escala": 45 } },
-        { "label": "Una vida entera", "label_literal": "Años o décadas", "ejes": { "escala": 80, "nostalgia": 80, "peso_emocional": 78 } }
+        {
+          "label": "Un día, o menos",
+          "label_literal": "Horas o un día",
+          "ejes": {
+            "escala": 20,
+            "tension": 75,
+            "ritmo": 72
+          }
+        },
+        {
+          "label": "Unos meses",
+          "label_literal": "Semanas o meses",
+          "ejes": {
+            "escala": 45
+          }
+        },
+        {
+          "label": "Toda una vida",
+          "label_literal": "Años o décadas",
+          "ejes": {
+            "escala": 80,
+            "nostalgia": 80,
+            "peso_emocional": 78
+          }
+        }
       ]
     },
-
     {
       "id": "tecnologia",
       "familia": "epoca",
       "texto": "¿Hay celulares en esta película?",
       "texto_literal": "¿Contemporánea o de antes de internet?",
       "opciones": [
-        { "label": "Sí, todo el tiempo", "label_literal": "Contemporánea", "cats": { "epoca": ["presente"] }, "ejes": { "nostalgia": 12 }, "pesos": { "epoca": 2 } },
-        { "label": "No existían todavía", "label_literal": "De antes de internet", "cats": { "epoca": ["siglo_xx", "pasado_remoto"] }, "ejes": { "nostalgia": 82 }, "pesos": { "epoca": 2 } },
-        { "label": "Hay algo mucho más raro", "label_literal": "Futurista", "cats": { "epoca": ["futuro_cercano", "futuro_lejano"] }, "ejes": { "fantasia": 85 }, "pesos": { "epoca": 2 } }
+        {
+          "label": "Sí, todo el tiempo",
+          "label_literal": "Contemporánea",
+          "cats": {
+            "epoca": [
+              "presente"
+            ]
+          },
+          "ejes": {
+            "nostalgia": 12
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        },
+        {
+          "label": "No existían todavía",
+          "label_literal": "De antes de internet",
+          "cats": {
+            "epoca": [
+              "siglo_xx",
+              "pasado_remoto"
+            ]
+          },
+          "ejes": {
+            "nostalgia": 82
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        },
+        {
+          "label": "Hay algo mucho más raro",
+          "label_literal": "Futurista",
+          "cats": {
+            "epoca": [
+              "futuro_cercano",
+              "futuro_lejano"
+            ]
+          },
+          "ejes": {
+            "fantasia": 85
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        }
       ]
     },
     {
       "id": "vestuario",
       "familia": "epoca",
-      "texto": "¿Cómo está vestida la gente?",
+      "texto": "¿Cómo querés que esté vestida la gente?",
       "texto_literal": "¿De qué época visual?",
       "opciones": [
-        { "label": "Como nos vestimos ahora", "label_literal": "Actual", "cats": { "epoca": ["presente"] }, "pesos": { "epoca": 2 } },
-        { "label": "Como hace unas décadas", "label_literal": "Siglo XX", "cats": { "epoca": ["siglo_xx"] }, "ejes": { "nostalgia": 78 }, "pesos": { "epoca": 2 } },
-        { "label": "Como hace siglos", "label_literal": "Histórica", "cats": { "epoca": ["pasado_remoto"] }, "ejes": { "escala": 70 }, "pesos": { "epoca": 2 } },
-        { "label": "Como algo que no existe", "label_literal": "Inventada o futurista", "cats": { "epoca": ["futuro_lejano", "futuro_cercano"] }, "ejes": { "fantasia": 90 }, "pesos": { "epoca": 2 } }
+        {
+          "label": "Como nos vestimos ahora",
+          "label_literal": "Actual",
+          "cats": {
+            "epoca": [
+              "presente"
+            ]
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        },
+        {
+          "label": "Como hace unas décadas",
+          "label_literal": "Siglo XX",
+          "cats": {
+            "epoca": [
+              "siglo_xx"
+            ]
+          },
+          "ejes": {
+            "nostalgia": 78
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        },
+        {
+          "label": "Como hace siglos",
+          "label_literal": "Histórica",
+          "cats": {
+            "epoca": [
+              "pasado_remoto"
+            ]
+          },
+          "ejes": {
+            "escala": 70
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        },
+        {
+          "label": "Como algo que no existe",
+          "label_literal": "Inventada o futurista",
+          "cats": {
+            "epoca": [
+              "futuro_lejano",
+              "futuro_cercano"
+            ]
+          },
+          "ejes": {
+            "fantasia": 90
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        }
       ]
     },
     {
       "id": "sin_tiempo",
       "familia": "epoca",
-      "texto": "¿Querés que se note cuándo pasa?",
+      "texto": "¿Querés saber en qué año estás parado?",
       "texto_literal": "¿Época bien definida o atemporal?",
       "opciones": [
-        { "label": "Sí, bien plantada en su tiempo", "label_literal": "Bien definida", "cats": { "epoca": ["siglo_xx", "presente"] }, "pesos": { "epoca": 1.8 } },
-        { "label": "No, que podría ser cualquier época", "label_literal": "Atemporal", "cats": { "epoca": ["atemporal"] }, "ejes": { "fantasia": 72 }, "pesos": { "epoca": 2.4 } },
-        { "label": "Que se note que es de otro tiempo", "label_literal": "Claramente del pasado", "cats": { "epoca": ["pasado_remoto"] }, "ejes": { "nostalgia": 88 }, "pesos": { "epoca": 2 } }
+        {
+          "label": "Sí, quiero ubicarme bien",
+          "label_literal": "Bien definida",
+          "cats": {
+            "epoca": [
+              "siglo_xx",
+              "presente"
+            ]
+          },
+          "pesos": {
+            "epoca": 1.8
+          }
+        },
+        {
+          "label": "No, que podría ser cualquier época",
+          "label_literal": "Atemporal",
+          "cats": {
+            "epoca": [
+              "atemporal"
+            ]
+          },
+          "ejes": {
+            "fantasia": 72
+          },
+          "pesos": {
+            "epoca": 2.4
+          }
+        },
+        {
+          "label": "Que se note que es de hace mucho",
+          "label_literal": "Claramente del pasado",
+          "cats": {
+            "epoca": [
+              "pasado_remoto"
+            ]
+          },
+          "ejes": {
+            "nostalgia": 88
+          },
+          "pesos": {
+            "epoca": 2
+          }
+        }
       ]
     },
-
     {
       "id": "textura",
       "familia": "paleta",
-      "texto": "¿Cómo se siente la imagen?",
+      "texto": "¿Querés algo prolijo o algo sucio?",
       "texto_literal": "¿Qué textura visual?",
       "opciones": [
-        { "label": "Nítida y brillante", "label_literal": "Limpia y brillante", "cats": { "paleta": ["saturada"] }, "ejes": { "luz": 80 }, "pesos": { "paleta": 1.8 } },
-        { "label": "Sucia, granulada", "label_literal": "Áspera y desaturada", "cats": { "paleta": ["desaturada"] }, "ejes": { "peso_emocional": 78, "nostalgia": 68 }, "pesos": { "paleta": 1.8 } },
-        { "label": "Negros duros y un haz de luz", "label_literal": "De alto contraste", "cats": { "paleta": ["contrastada"] }, "ejes": { "tension": 75, "luz": 25 }, "pesos": { "paleta": 1.8 } },
-        { "label": "Suave, casi de sueño", "label_literal": "Suave, onírica", "cats": { "paleta": ["pastel"] }, "ejes": { "fantasia": 72, "luz": 70 }, "pesos": { "paleta": 1.8 } }
+        {
+          "label": "Prolijo y brillante",
+          "label_literal": "Limpia y brillante",
+          "cats": {
+            "paleta": [
+              "saturada"
+            ]
+          },
+          "ejes": {
+            "luz": 80
+          },
+          "pesos": {
+            "paleta": 1.8
+          }
+        },
+        {
+          "label": "Sucio, con grano",
+          "label_literal": "Áspera y desaturada",
+          "cats": {
+            "paleta": [
+              "desaturada"
+            ]
+          },
+          "ejes": {
+            "peso_emocional": 78,
+            "nostalgia": 68
+          },
+          "pesos": {
+            "paleta": 1.8
+          }
+        },
+        {
+          "label": "Oscuro, de sombras duras",
+          "label_literal": "De alto contraste",
+          "cats": {
+            "paleta": [
+              "contrastada"
+            ]
+          },
+          "ejes": {
+            "tension": 75,
+            "luz": 25
+          },
+          "pesos": {
+            "paleta": 1.8
+          }
+        },
+        {
+          "label": "Suave, como un sueño",
+          "label_literal": "Suave, onírica",
+          "cats": {
+            "paleta": [
+              "pastel"
+            ]
+          },
+          "ejes": {
+            "fantasia": 72,
+            "luz": 70
+          },
+          "pesos": {
+            "paleta": 1.8
+          }
+        }
       ]
     },
     {
       "id": "color_dominante",
       "familia": "paleta",
-      "texto": "Si la película fuera un solo color, ¿cuál?",
+      "texto": "¿Qué color te llama más hoy?",
       "texto_literal": "¿Qué color domina la imagen?",
       "opciones": [
-        { "label": "Ámbar", "label_literal": "Cálidos: dorados y ámbar", "cats": { "paleta": ["saturada"], "clima_visual": ["calido"] }, "ejes": { "luz": 78 } },
-        { "label": "Azul y gris", "label_literal": "Fríos: azules y grises", "cats": { "paleta": ["desaturada"], "clima_visual": ["frio"] }, "ejes": { "peso_emocional": 72 } },
-        { "label": "Rojo", "label_literal": "Rojos: intensidad y violencia", "cats": { "paleta": ["saturada"] }, "ejes": { "violencia": 75, "tension": 80 } },
-        { "label": "Ninguno", "label_literal": "Ninguno: blanco y negro", "cats": { "paleta": ["blanco_y_negro"] }, "ejes": { "nostalgia": 82 }, "pesos": { "paleta": 2.4 } }
+        {
+          "label": "Dorado, ámbar",
+          "label_literal": "Cálidos: dorados y ámbar",
+          "cats": {
+            "paleta": [
+              "saturada"
+            ],
+            "clima_visual": [
+              "calido"
+            ]
+          },
+          "ejes": {
+            "luz": 78
+          }
+        },
+        {
+          "label": "Azul y gris",
+          "label_literal": "Fríos: azules y grises",
+          "cats": {
+            "paleta": [
+              "desaturada"
+            ],
+            "clima_visual": [
+              "frio"
+            ]
+          },
+          "ejes": {
+            "peso_emocional": 72
+          }
+        },
+        {
+          "label": "Rojo",
+          "label_literal": "Rojos: intensidad y violencia",
+          "cats": {
+            "paleta": [
+              "saturada"
+            ]
+          },
+          "ejes": {
+            "violencia": 75,
+            "tension": 80
+          }
+        },
+        {
+          "label": "Ninguno: blanco y negro",
+          "label_literal": "Ninguno: blanco y negro",
+          "cats": {
+            "paleta": [
+              "blanco_y_negro"
+            ]
+          },
+          "ejes": {
+            "nostalgia": 82
+          },
+          "pesos": {
+            "paleta": 2.4
+          }
+        }
       ]
     },
-
     {
       "id": "amor_como",
       "familia": "romance",
-      "texto": "Si hay amor, ¿de qué tipo?",
+      "texto": "Si hay amor, ¿en qué momento?",
       "texto_literal": "¿Qué tipo de historia de amor?",
       "opciones": [
-        { "label": "Uno que empieza", "label_literal": "Un amor que nace", "ejes": { "romance": 85, "luz": 72 }, "cats": { "sabor_final": ["luminoso"] }, "pesos": { "romance": 1.8 } },
-        { "label": "Uno que se termina", "label_literal": "Un amor que se rompe", "ejes": { "romance": 80, "peso_emocional": 85 }, "cats": { "sabor_final": ["agridulce", "amargo"] }, "pesos": { "romance": 1.8 } },
-        { "label": "Uno que nunca pasó", "label_literal": "Un amor imposible o no dicho", "ejes": { "romance": 62, "peso_emocional": 82, "exigencia": 78 }, "cats": { "sabor_final": ["ambiguo"] } },
-        { "label": "Que no aparezca", "label_literal": "Ninguno", "ejes": { "romance": 6 }, "pesos": { "romance": 2 } }
+        {
+          "label": "Uno que está empezando",
+          "label_literal": "Un amor que nace",
+          "ejes": {
+            "romance": 85,
+            "luz": 72
+          },
+          "cats": {
+            "sabor_final": [
+              "luminoso"
+            ]
+          },
+          "pesos": {
+            "romance": 1.8
+          }
+        },
+        {
+          "label": "Uno que se está terminando",
+          "label_literal": "Un amor que se rompe",
+          "ejes": {
+            "romance": 80,
+            "peso_emocional": 85
+          },
+          "cats": {
+            "sabor_final": [
+              "agridulce",
+              "amargo"
+            ]
+          },
+          "pesos": {
+            "romance": 1.8
+          }
+        },
+        {
+          "label": "Uno que nunca pasó",
+          "label_literal": "Un amor imposible o no dicho",
+          "ejes": {
+            "romance": 62,
+            "peso_emocional": 82,
+            "exigencia": 78
+          },
+          "cats": {
+            "sabor_final": [
+              "ambiguo"
+            ]
+          }
+        },
+        {
+          "label": "Que no haya",
+          "label_literal": "Ninguno",
+          "ejes": {
+            "romance": 6
+          },
+          "pesos": {
+            "romance": 2
+          }
+        }
       ]
     },
     {
@@ -651,21 +2670,81 @@
       "texto": "¿Querés ver a dos personas tratando de entenderse?",
       "texto_literal": "¿Querés vínculos afectivos en el centro?",
       "opciones": [
-        { "label": "Sí, es justo lo que quiero", "label_literal": "Sí, que sean el eje", "ejes": { "romance": 78, "dialogo": 78 }, "cats": { "protagonista": ["duo"] }, "pesos": { "protagonista": 1.6 } },
-        { "label": "Prefiero que se lleven mal", "label_literal": "Sí, pero conflictivos", "ejes": { "tension": 75, "dialogo": 75, "romance": 32 } },
-        { "label": "Prefiero que no haya nadie en el medio", "label_literal": "No, prefiero un personaje solo", "ejes": { "romance": 8, "escala": 22 }, "cats": { "protagonista": ["solitario"] }, "pesos": { "protagonista": 1.6 } }
+        {
+          "label": "Sí, es justo lo que quiero",
+          "label_literal": "Sí, que sean el eje",
+          "ejes": {
+            "romance": 78,
+            "dialogo": 78
+          },
+          "cats": {
+            "protagonista": [
+              "duo"
+            ]
+          },
+          "pesos": {
+            "protagonista": 1.6
+          }
+        },
+        {
+          "label": "Prefiero que se lleven mal",
+          "label_literal": "Sí, pero conflictivos",
+          "ejes": {
+            "tension": 75,
+            "dialogo": 75,
+            "romance": 32
+          }
+        },
+        {
+          "label": "Prefiero que no haya nadie en el medio",
+          "label_literal": "No, prefiero un personaje solo",
+          "ejes": {
+            "romance": 8,
+            "escala": 22
+          },
+          "cats": {
+            "protagonista": [
+              "solitario"
+            ]
+          },
+          "pesos": {
+            "protagonista": 1.6
+          }
+        }
       ]
     },
-
     {
       "id": "pelea",
       "familia": "violencia",
       "texto": "¿Hay peleas?",
       "texto_literal": "¿Querés escenas de acción física?",
       "opciones": [
-        { "label": "Sí, coreografiadas y espectaculares", "label_literal": "Sí, espectaculares", "ejes": { "violencia": 72, "ritmo": 88, "escala": 68 } },
-        { "label": "Sí, pero incómodas y creíbles", "label_literal": "Sí, crudas y realistas", "ejes": { "violencia": 85, "peso_emocional": 82, "fantasia": 12 } },
-        { "label": "No, que el conflicto sea otro", "label_literal": "No, sin violencia física", "ejes": { "violencia": 8, "dialogo": 75 } }
+        {
+          "label": "Sí, coreografiadas y espectaculares",
+          "label_literal": "Sí, espectaculares",
+          "ejes": {
+            "violencia": 72,
+            "ritmo": 88,
+            "escala": 68
+          }
+        },
+        {
+          "label": "Sí, pero incómodas y creíbles",
+          "label_literal": "Sí, crudas y realistas",
+          "ejes": {
+            "violencia": 85,
+            "peso_emocional": 82,
+            "fantasia": 12
+          }
+        },
+        {
+          "label": "No, que el conflicto sea otro",
+          "label_literal": "No, sin violencia física",
+          "ejes": {
+            "violencia": 8,
+            "dialogo": 75
+          }
+        }
       ]
     },
     {
@@ -674,55 +2753,237 @@
       "texto": "¿Querés pasar miedo?",
       "texto_literal": "¿Buscás terror o tensión?",
       "opciones": [
-        { "label": "Sí, del que te hace saltar", "label_literal": "Sí, terror directo", "ejes": { "tension": 92, "violencia": 75, "luz": 18 } },
-        { "label": "Sí, pero del que se queda después", "label_literal": "Sí, inquietud que persiste", "ejes": { "tension": 78, "peso_emocional": 82, "exigencia": 82 }, "cats": { "sabor_final": ["ambiguo", "amargo"] } },
-        { "label": "Para nada", "label_literal": "No, nada de miedo", "ejes": { "tension": 10, "luz": 72, "violencia": 12 } }
+        {
+          "label": "Sí, del que te hace saltar",
+          "label_literal": "Sí, terror directo",
+          "ejes": {
+            "tension": 92,
+            "violencia": 75,
+            "luz": 18
+          }
+        },
+        {
+          "label": "Sí, pero del que se queda después",
+          "label_literal": "Sí, inquietud que persiste",
+          "ejes": {
+            "tension": 78,
+            "peso_emocional": 82,
+            "exigencia": 82
+          },
+          "cats": {
+            "sabor_final": [
+              "ambiguo",
+              "amargo"
+            ]
+          }
+        },
+        {
+          "label": "Para nada",
+          "label_literal": "No, nada de miedo",
+          "ejes": {
+            "tension": 10,
+            "luz": 72,
+            "violencia": 12
+          }
+        }
       ]
     },
-
     {
       "id": "infancia",
       "familia": "nostalgia",
       "texto": "¿Querés acordarte de cuando eras chico?",
       "texto_literal": "¿Querés algo que evoque la infancia?",
       "opciones": [
-        { "label": "Sí, exactamente eso", "label_literal": "Sí, evocativa de la infancia", "ejes": { "nostalgia": 85, "luz": 70, "peso_emocional": 62 }, "cats": { "protagonista": ["familia"] } },
-        { "label": "No, quiero algo de ahora", "label_literal": "No, algo actual", "ejes": { "nostalgia": 10 }, "cats": { "epoca": ["presente"] } },
-        { "label": "Quiero acordarme de otra cosa", "label_literal": "Nostalgia, pero de otra clase", "ejes": { "nostalgia": 80, "peso_emocional": 82 }, "cats": { "sabor_final": ["agridulce"] } }
+        {
+          "label": "Sí, exactamente eso",
+          "label_literal": "Sí, evocativa de la infancia",
+          "ejes": {
+            "nostalgia": 85,
+            "luz": 70,
+            "peso_emocional": 62
+          },
+          "cats": {
+            "protagonista": [
+              "familia"
+            ]
+          }
+        },
+        {
+          "label": "No, quiero algo de ahora",
+          "label_literal": "No, algo actual",
+          "ejes": {
+            "nostalgia": 10
+          },
+          "cats": {
+            "epoca": [
+              "presente"
+            ]
+          }
+        },
+        {
+          "label": "Quiero acordarme de otra cosa",
+          "label_literal": "Nostalgia, pero de otra clase",
+          "ejes": {
+            "nostalgia": 80,
+            "peso_emocional": 82
+          },
+          "cats": {
+            "sabor_final": [
+              "agridulce"
+            ]
+          }
+        }
       ]
     },
     {
       "id": "pasado_propio",
       "familia": "nostalgia",
-      "texto": "¿La película mira hacia atrás o hacia adelante?",
+      "texto": "¿Querés mirar para atrás o para adelante?",
       "texto_literal": "¿Retrospectiva o mirando al futuro?",
       "opciones": [
-        { "label": "Hacia atrás", "label_literal": "Hacia el pasado", "ejes": { "nostalgia": 90 }, "cats": { "epoca": ["siglo_xx", "pasado_remoto"] }, "pesos": { "nostalgia": 1.8 } },
-        { "label": "Hacia adelante", "label_literal": "Hacia el futuro", "ejes": { "nostalgia": 12, "fantasia": 70 }, "cats": { "epoca": ["futuro_cercano", "futuro_lejano"] } },
-        { "label": "Se queda acá y ahora", "label_literal": "En el presente", "ejes": { "nostalgia": 25 }, "cats": { "epoca": ["presente"] } }
+        {
+          "label": "Para atrás",
+          "label_literal": "Hacia el pasado",
+          "ejes": {
+            "nostalgia": 90
+          },
+          "cats": {
+            "epoca": [
+              "siglo_xx",
+              "pasado_remoto"
+            ]
+          },
+          "pesos": {
+            "nostalgia": 1.8
+          }
+        },
+        {
+          "label": "Para adelante",
+          "label_literal": "Hacia el futuro",
+          "ejes": {
+            "nostalgia": 12,
+            "fantasia": 70
+          },
+          "cats": {
+            "epoca": [
+              "futuro_cercano",
+              "futuro_lejano"
+            ]
+          }
+        },
+        {
+          "label": "Quedarme acá y ahora",
+          "label_literal": "En el presente",
+          "ejes": {
+            "nostalgia": 25
+          },
+          "cats": {
+            "epoca": [
+              "presente"
+            ]
+          }
+        }
       ]
     },
-
     {
       "id": "quien_gana",
       "familia": "trama",
       "texto": "¿Querés que gane el que tiene razón?",
       "texto_literal": "¿Querés que haya justicia narrativa?",
       "opciones": [
-        { "label": "Sí, que gane el bueno", "label_literal": "Sí, que gane quien lo merece", "ejes": { "peso_emocional": 45 }, "cats": { "sabor_final": ["luminoso", "catartico"] }, "pesos": { "sabor_final": 1.8 } },
-        { "label": "No, que gane el que puede", "label_literal": "No, que gane el más fuerte", "ejes": { "violencia": 70 }, "cats": { "sabor_final": ["amargo"], "protagonista": ["antiheroe"] } },
-        { "label": "Que no quede claro quién tenía razón", "label_literal": "Que quede sin resolver", "ejes": { "exigencia": 88, "dialogo": 70 }, "cats": { "sabor_final": ["ambiguo"] }, "pesos": { "sabor_final": 1.8 } }
+        {
+          "label": "Sí, que gane el bueno",
+          "label_literal": "Sí, que gane quien lo merece",
+          "ejes": {
+            "peso_emocional": 45
+          },
+          "cats": {
+            "sabor_final": [
+              "luminoso",
+              "catartico"
+            ]
+          },
+          "pesos": {
+            "sabor_final": 1.8
+          }
+        },
+        {
+          "label": "No, que gane el que puede",
+          "label_literal": "No, que gane el más fuerte",
+          "ejes": {
+            "violencia": 70
+          },
+          "cats": {
+            "sabor_final": [
+              "amargo"
+            ],
+            "protagonista": [
+              "antiheroe"
+            ]
+          }
+        },
+        {
+          "label": "Que no quede claro quién tenía razón",
+          "label_literal": "Que quede sin resolver",
+          "ejes": {
+            "exigencia": 88,
+            "dialogo": 70
+          },
+          "cats": {
+            "sabor_final": [
+              "ambiguo"
+            ]
+          },
+          "pesos": {
+            "sabor_final": 1.8
+          }
+        }
       ]
     },
     {
       "id": "cuantas_historias",
       "familia": "trama",
-      "texto": "¿Una sola cosa o muchas a la vez?",
+      "texto": "¿Querés seguir una sola historia o varias?",
       "texto_literal": "¿Trama única o varias en paralelo?",
       "opciones": [
-        { "label": "Una sola, derechito", "label_literal": "Una sola, lineal", "ejes": { "escala": 30, "exigencia": 32, "ritmo": 65 } },
-        { "label": "Varias que se cruzan", "label_literal": "Varias en paralelo", "ejes": { "escala": 75, "exigencia": 80 }, "cats": { "protagonista": ["ensamble_coral"] }, "pesos": { "protagonista": 1.6 } },
-        { "label": "Una sola, pero contada rara", "label_literal": "Una sola, con estructura no lineal", "ejes": { "exigencia": 92, "ritmo": 32 }, "cats": { "sabor_final": ["ambiguo"] } }
+        {
+          "label": "Una sola, derechito",
+          "label_literal": "Una sola, lineal",
+          "ejes": {
+            "escala": 30,
+            "exigencia": 32,
+            "ritmo": 65
+          }
+        },
+        {
+          "label": "Varias que se cruzan",
+          "label_literal": "Varias en paralelo",
+          "ejes": {
+            "escala": 75,
+            "exigencia": 80
+          },
+          "cats": {
+            "protagonista": [
+              "ensamble_coral"
+            ]
+          },
+          "pesos": {
+            "protagonista": 1.6
+          }
+        },
+        {
+          "label": "Una sola, pero desordenada",
+          "label_literal": "Una sola, con estructura no lineal",
+          "ejes": {
+            "exigencia": 92,
+            "ritmo": 32
+          },
+          "cats": {
+            "sabor_final": [
+              "ambiguo"
+            ]
+          }
+        }
       ]
     }
   ]

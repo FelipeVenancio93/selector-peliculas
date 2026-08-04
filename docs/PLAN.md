@@ -298,3 +298,25 @@ Se agregó un **piso por servicio** (`MINIMO_POR_SERVICIO = 60`) que corre antes
 Etiquetar las 98 películas nuevas costó **USD 0,33** — el cache incremental no volvió a tocar las 800 ya etiquetadas.
 
 Verificado el peor caso (usuario que solo paga Apple, 53 películas): 200/200 sesiones completas en las dos estrategias.
+
+---
+
+## Etapa 10 — Preguntas más intuitivas ✅
+
+Pedido de Felipe: que todas sean más intuitivas. Al revisar el banco aparecieron dos problemas distintos —jerga de cine en el modo directo, y enigmas en el críptico— y eligió atacar **solo el críptico**, manteniendo los dos modos.
+
+**El criterio aplicado:** una pregunta críptica tiene que poder contestarse en un segundo. Si hay que descifrar la metáfora antes de saber qué se quiere, falló, por linda que suene. La prueba: *¿se contesta mirándose a uno mismo, o hay que traducirlo primero?*
+
+| Antes | Ahora |
+|---|---|
+| ¿Qué se respira en el aire? | Si pudieras estar en otro lugar ahora mismo, ¿dónde? |
+| Si la película te tocara la piel, ¿qué temperatura tendría? | ¿Querés entrar en calor o enfriarte? |
+| ¿La película mira para arriba o para abajo? | ¿Querés aire o querés encierro? |
+| Si tuvieras que colgar un fotograma en la pared, ¿de qué color sería? | ¿De qué color tenés ganas hoy? |
+| Alguien tiene un secreto. ¿Qué preferís? | ¿Querés estar adivinando todo el tiempo? |
+
+**32 preguntas reescritas, 28 intactas** — esas 28 ya cumplían el criterio (*¿Cuánta batería mental te queda?*, *¿Vas a mirar el celular?*, *¿Hay celulares en esta película?*).
+
+**Se cambió únicamente `texto` y `label`.** Verificado con un diff independiente contra el commit anterior: **0 perfiles modificados, 0 cambios en el modo directo**. Los 31 textos y 60 labels que cambiaron son todos del modo críptico.
+
+Prueba de que no se rompió nada: el test del motor da exactamente los mismos números que antes (632 películas distintas, 79,0% de cobertura, entropía 0,961). No podía ser de otra forma — el motor lee perfiles, no texto.

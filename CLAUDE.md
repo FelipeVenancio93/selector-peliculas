@@ -203,6 +203,23 @@ Cada pregunta tiene **dos redacciones**: `texto` (críptica, el default) y `text
 
 Al escribir la versión literal, cuidado cuando el perfil mueve varios ejes: nombrar solo el dominante está bien, pero si la promesa queda muy por debajo de lo que la opción hace, conviene partir la pregunta en dos.
 
+### La regla de las crípticas: vuelo sí, enigma no
+
+Una pregunta críptica **tiene que poder contestarse en un segundo**. Si el usuario necesita descifrar la metáfora antes de saber qué quiere, la pregunta falló, por linda que suene.
+
+La prueba práctica: *¿esto se contesta mirándose a uno mismo, o hay que traducirlo primero?*
+
+| Falla | Funciona |
+|---|---|
+| *¿Qué se respira en el aire?* → "Aire acondicionado y café frío" | *Si pudieras estar en otro lugar ahora mismo, ¿dónde?* → "Adentro, con la puerta cerrada" |
+| *Si la película te tocara la piel, ¿qué temperatura tendría?* | *¿Querés entrar en calor o enfriarte?* |
+| *¿La película mira para arriba o para abajo?* | *¿Querés aire o querés encierro?* |
+| *Si tuvieras que colgar un fotograma en la pared, ¿de qué color sería?* | *¿De qué color tenés ganas hoy?* |
+
+Las que mejor funcionan preguntan por **tu estado**, no por atributos del film: *¿Cuánta batería mental te queda?*, *¿Vas a mirar el celular?*, *¿Hay celulares en esta película?*. Sabés al instante si venís cansado; no sabés si querés "escala épica".
+
+La diferencia entre los dos modos es **con vuelo vs. al hueso**, nunca *entendible vs. no entendible*.
+
 ## Modo dos personas
 
 Con `personas: 2`, la misma pregunta la contestan las dos antes de podar, y el puntaje **no es el promedio**: es `0,7 × peor + 0,3 × promedio`. Promediar produce el compromiso que no le gusta a nadie — pesa más evitar que alguien la pase mal que maximizar la suma.
