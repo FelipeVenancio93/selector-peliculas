@@ -4,3 +4,5 @@ data/raw/
 *.log
 .DS_Store
 Thumbs.db
+# agregado en la reorganizacion (dic 2026)
+.env*
